@@ -509,6 +509,7 @@ class ChatService(
                     session_id=session_id,
                 )
 
+        last_follow_up_lower = (memory.get("last_follow_up") or "").lower()
         if (
             memory.get("last_intent") == "navigate"
             and "which page" in last_follow_up_lower
