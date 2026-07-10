@@ -570,9 +570,10 @@
   }
 
   function startSpeechHint() {
+    // Idempotent: if the browser recognizer is already listening, keep it —
+    // restarting would lose the start of a short word like "hello".
+    if (recognition) return;
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    speechHint = "";
-
     if (!SpeechRecognition) {
       return;
     }
@@ -593,6 +594,12 @@
 
       recognition.onerror = event => {
         console.log("Speech hint error:", event.error);
+      };
+
+      // The browser stops SR on its own after silence — clear the handle so
+      // the next arm/turn can start it fresh.
+      recognition.onend = () => {
+        recognition = null;
       };
 
       recognition.start();
@@ -714,8 +721,12 @@
         // WIA's voice inflated the mic's noise floor while it played — reset
         // it so a quiet word spoken right after is measured fairly.
         noiseFloor = 0.006;
-        // If the mic somehow isn't listening yet, start it now.
-        setTimeout(maybeResumeListening, 200);
+        // If the mic somehow isn't listening yet, start it now, and start the
+        // browser recognizer for the user's turn (captures short words fully).
+        setTimeout(() => {
+          maybeResumeListening();
+          if (isRecording && !isPaused) startSpeechHint();
+        }, 200);
       };
       audio.onpause = () => {
         if (currentAssistantAudio === audio && audio.ended) {
@@ -962,6 +973,13 @@
       isRecording = true;
       isStartingRecording = false;
 
+      // Start the browser recognizer NOW (when WIA isn't speaking) so it hears
+      // a short single word like "hello" from the very first syllable — the
+      // server STT often can't transcribe such a short clip on its own.
+      if (!currentAssistantAudio) {
+        startSpeechHint();
+      }
+
       // In hands-free mode silence just refreshes the mic; the 30s cap still
       // force-sends an over-long utterance.
       noSpeechTimer = setTimeout(() => {
@@ -1186,10 +1204,14 @@
   }
 
   async function sendAudio() {
-    // Discard only if essentially no voice was captured — the wake gate
-    // (consecutive strong chunks vs the adaptive floor) already rejects
-    // fan/noise, so this low floor lets single words like "Komal" through.
-    if (voicedChunks < 2) {
+    // Only send when there is REAL speech. The browser recognizer runs the
+    // whole time, so a genuine word (even a single "hello") produces a hint;
+    // fan/ambient noise produces no hint and few voiced chunks. Without a
+    // hint, require a solid burst of voiced audio (~0.5s) so a noise blip
+    // that briefly woke the mic is discarded silently — no "could not hear"
+    // loop when the user isn't speaking.
+    const hasHint = !!(speechHint && speechHint.trim().length > 0);
+    if (!hasHint && voicedChunks < 5) {
       voicedChunks = 0;
       setWaveState("off");
       document.getElementById("micStatus").textContent =
