@@ -1,0 +1,56 @@
+{
+  "slug": "top-solutions",
+  "title": "Top Solutions",
+  "url": "https://www.wowinfotech.com/software-solutions",
+  "chunks": [
+    {
+      "id": "erp",
+      "type": "product",
+      "name": "Custom ERP Software",
+      "fact": "Unify finance, inventory, HR, procurement, and reporting into a single intelligent platform.",
+      "url": "https://www.wowinfotech.com/custom-erp-software"
+    },
+    {
+      "id": "crm",
+      "type": "product",
+      "name": "Custom CRM Software",
+      "fact": "Track leads, manage pipelines, and strengthen customer relationships.",
+      "url": "https://www.wowinfotech.com/custom-crm-software-development"
+    },
+    {
+      "id": "sales_tracking",
+      "type": "product",
+      "name": "Sales Team Tracking",
+      "fact": "Monitor field teams, track daily tasks, and boost productivity using GPS and analytics.",
+      "url": "https://www.wowinfotech.com/sales-team-tracking-in-india"
+    },
+    {
+      "id": "truleads",
+      "type": "product",
+      "name": "Truleads",
+      "fact": "CRM for managing leads, sales activity, follow-ups, assignments, and performance.",
+      "url": "https://www.wowinfotech.com/truleads"
+    },
+    {
+      "id": "fineye",
+      "type": "product",
+      "name": "FinEye",
+      "fact": "Expense manager for tracking bills, approvals, and controlling spending.",
+      "url": "https://www.wowinfotech.com/fineye"
+    },
+    {
+      "id": "prodplus",
+      "type": "product",
+      "name": "ProdPlus",
+      "fact": "Productivity tool for task tracking, leads, follow-ups, and performance insights.",
+      "url": "https://www.wowinfotech.com/prodplus"
+    },
+    {
+      "id": "wow_agent",
+      "type": "ai_product",
+      "name": "WOW Agent",
+      "fact": "AI agent platform that handles conversations, tasks, multilingual support, and system integration.",
+      "url": "https://www.wowinfotech.com/wowagent"
+    }
+  ]
+}

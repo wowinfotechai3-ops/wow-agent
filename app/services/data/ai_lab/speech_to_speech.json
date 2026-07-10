@@ -1,0 +1,20 @@
+{
+  "id": "speech_to_speech",
+  "title": "Speech To Speech",
+  "category": "ai_lab",
+  "url": "https://www.wowinfotech.com/speech-to-speech",
+  "sections": [
+    {
+      "heading": "Overview",
+      "content": "Speech To Speech (S2S) technology enables direct voice-to-voice communication, preserving natural tone, emotion, and conversational flow for human-like interactions."
+    },
+    {
+      "heading": "Capabilities",
+      "content": "Supports direct voice processing, autonomous task execution, multi-language voice interactions, emotional intelligence, real-time conversations, and workflow automation."
+    },
+    {
+      "heading": "Use Cases",
+      "content": "Used for virtual receptionists, healthcare appointment scheduling, sales qualification calls, customer support automation, emergency response systems, and voice-enabled business workflows."
+    }
+  ]
+}

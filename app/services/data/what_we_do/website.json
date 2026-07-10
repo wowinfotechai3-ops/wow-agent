@@ -1,0 +1,116 @@
+{
+  "slug": "website-design-and-development",
+  "page_type": "service",
+  "url": "https://www.wowinfotech.com/website-design-and-development",
+  "meta": {
+    "title": "Website Design & Development Company in Nashik",
+    "description": "We build responsive and performance-focused websites designed to improve user experience and business conversions."
+  },
+  "chunks": [
+    {
+      "id": "web_overview",
+      "type": "service_overview",
+      "heading": "Website Development Overview",
+      "fact": "We design and develop responsive, performance-optimised websites for businesses.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    },
+    {
+      "id": "portfolio_value",
+      "type": "business_value",
+      "heading": "Portfolio Impact",
+      "fact": "A well-designed website improves trust, engagement, and helps users understand business capabilities.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    },
+    {
+      "id": "discovery_strategy",
+      "type": "process",
+      "heading": "Discovery & Strategy",
+      "fact": "We analyze business goals, target audience, competitors, and define content and design strategy.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    },
+    {
+      "id": "design_prototype",
+      "type": "process",
+      "heading": "Design & Prototype",
+      "fact": "We create wireframes, UI designs, and interactive prototypes for approval before development.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    },
+    {
+      "id": "development",
+      "type": "process",
+      "heading": "Development",
+      "fact": "We build scalable websites using clean code with focus on performance and usability.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    },
+    {
+      "id": "testing_qa",
+      "type": "process",
+      "heading": "Testing & QA",
+      "fact": "We perform cross-browser, cross-device, performance, and functional testing before deployment.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    },
+    {
+      "id": "launch",
+      "type": "process",
+      "heading": "Launch",
+      "fact": "We deploy websites with proper monitoring after launch.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    },
+    {
+      "id": "design_philosophy",
+      "type": "principle",
+      "heading": "Design Philosophy",
+      "fact": "We focus on design thinking, user research, and usability before development begins.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    },
+    {
+      "id": "seo_ready",
+      "type": "technical",
+      "heading": "SEO-Friendly Structure",
+      "fact": "We build websites with proper structure, fast performance, and mobile-first design.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    },
+    {
+      "id": "audit",
+      "type": "service",
+      "heading": "Website Audit",
+      "fact": "We provide website audits covering performance, UX, SEO, and conversion improvements.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    },
+    {
+      "id": "content_writing",
+      "type": "service",
+      "heading": "Content Writing",
+      "fact": "We help create structured and SEO-friendly website content.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    },
+    {
+      "id": "platforms",
+      "type": "technical",
+      "heading": "No-Code / Low-Code Development",
+      "fact": "We use platforms like WordPress and Shopify when required for faster delivery.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    },
+    {
+      "id": "admin_panel",
+      "type": "service",
+      "heading": "Admin Panel Development",
+      "fact": "We build admin dashboards to manage content, users, and website data.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    },
+    {
+      "id": "ecommerce",
+      "type": "service",
+      "heading": "E-Commerce Development",
+      "fact": "We build online stores using Shopify, WooCommerce, and custom solutions.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    },
+    {
+      "id": "testing_extended",
+      "type": "process",
+      "heading": "Testing Approach",
+      "fact": "We test websites before and after deployment to ensure stability and functionality.",
+      "url": "https://www.wowinfotech.com/website-design-and-development"
+    }
+  ]
+}

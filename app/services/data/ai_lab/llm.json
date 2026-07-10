@@ -1,0 +1,20 @@
+{
+  "id": "llm",
+  "title": "Large Language Models",
+  "category": "ai_lab",
+  "url": "https://www.wowinfotech.com/large-language-models",
+  "sections": [
+    {
+      "heading": "Overview",
+      "content": "Large Language Models (LLMs) are AI models that understand context, generate responses, and support business workflows through intelligent text processing. They process structured and unstructured text data to automate document analysis, chatbots, content generation, summarization, and data extraction."
+    },
+    {
+      "heading": "Capabilities",
+      "content": "LLMs can perform question answering, document summarization, content generation, sentiment analysis, intent detection, reasoning, multilingual understanding, and business process automation. They can also integrate with CRM, ERP, and helpdesk systems to automate repetitive workflows."
+    },
+    {
+      "heading": "Use Cases",
+      "content": "Common use cases include customer support automation, intelligent chatbots, document processing, knowledge management systems, content creation, sentiment analysis, and enterprise workflow automation."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "smart-solutions",
+  "title": "Smart Business Solutions",
+  "url": "https://www.wowinfotech.com/software-solutions",
+  "chunks": [
+    {
+      "id": "bulk_sms",
+      "type": "marketing_tool",
+      "name": "Bulk SMS",
+      "fact": "Bulk SMS allows businesses to reach thousands of customers instantly through messaging campaigns.",
+      "url": "https://www.wowinfotech.com/bulk-sms-services"
+    },
+    {
+      "id": "whatsapp_marketing",
+      "type": "marketing_tool",
+      "name": "WhatsApp Marketing",
+      "fact": "WhatsApp marketing enables businesses to run conversational campaigns and engage customers directly.",
+      "url": "https://www.wowinfotech.com/whatsapp-marketing-services"
+    },
+    {
+      "id": "email_marketing",
+      "type": "marketing_tool",
+      "name": "Email Marketing",
+      "fact": "Email marketing provides automated campaigns with analytics, segmentation, and performance tracking.",
+      "url": "https://www.wowinfotech.com/email-marketing"
+    },
+    {
+      "id": "cyber_security",
+      "type": "security_service",
+      "name": "Cyber Security",
+      "fact": "Cyber security services protect business infrastructure through threat detection, monitoring, and security audits.",
+      "url": "https://www.wowinfotech.com/cyber-security-consultancy"
+    }
+  ]
+}

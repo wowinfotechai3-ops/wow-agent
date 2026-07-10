@@ -1,0 +1,20 @@
+{
+  "id": "speech_to_text",
+  "title": "Speech To Text",
+  "category": "ai_lab",
+  "url": "https://www.wowinfotech.com/speech-to-text",
+  "sections": [
+    {
+      "heading": "Overview",
+      "content": "Speech To Text (STT) converts spoken language into accurate text, even in noisy environments, regional accents, and multiple Indian and global languages."
+    },
+    {
+      "heading": "Capabilities",
+      "content": "Supports real-time and batch transcription, speaker diarization, smart punctuation, intent detection, automatic language detection, and multilingual speech recognition."
+    },
+    {
+      "heading": "Use Cases",
+      "content": "Used for call center transcription, quality monitoring, sales analytics, customer support analytics, compliance documentation, meeting transcription, and business intelligence."
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+[
+  {
+    "slug": "who-we-help-agriculture",
+    "title": "Agriculture Industry Solutions",
+    "url": "https://www.wowinfotech.com/agriculture",
+    "chunks": [
+      {
+        "id": "agri_overview",
+        "type": "industry_definition",
+        "heading": "Agriculture Technology Solutions",
+        "content": "WOWinfotech helps agriculture businesses digitize and automate operations using AI-powered tools, mobile apps, and software solutions.",
+        "facts": {
+          "industry": "agriculture"
+        }
+      },
+      {
+        "id": "agri_clients",
+        "type": "clients",
+        "heading": "Agriculture Clients",
+        "content": "We work with farmers, agri businesses, seed companies, fertilizer distributors, and agri supply chain companies. Clients include AGROLAX, Sharayu Seeds, SMIT ORGANIC, Swaroop Agri Science.",
+        "facts": {
+          "clients": [
+            "AGROLAX",
+            "Sharayu Seeds",
+            "SMIT ORGANIC",
+            "Swaroop Agri Science"
+          ]
+        }
+      },
+      {
+        "id": "agri_solutions",
+        "type": "solutions",
+        "heading": "Agriculture Solutions",
+        "content": "We build farm management software, crop monitoring apps, agri e-commerce platforms, supply chain systems, distributor management systems, and AI analytics tools for agriculture.",
+        "facts": {
+          "solutions": [
+            "Farm Management Software",
+            "Crop Monitoring Apps",
+            "Agri E-commerce Platforms",
+            "Supply Chain Systems",
+            "DMS",
+            "AI Analytics"
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "slug": "who-we-help-governance",
+    "title": "Governance Digital Solutions",
+    "url": "https://www.wowinfotech.com/governance",
+    "chunks": [
+      {
+        "id": "gov_overview",
+        "type": "industry_definition",
+        "heading": "Governance Technology Solutions",
+        "content": "WOWinfotech provides digital transformation solutions for government and governance organizations including workflow automation, citizen portals, and data management systems.",
+        "facts": {
+          "industry": "governance"
+        }
+      },
+      {
+        "id": "gov_clients",
+        "type": "clients",
+        "heading": "Who We Help in Governance",
+        "content": "We work with government departments, municipal corporations, public sector organizations, NGOs, and governance bodies.",
+        "facts": {
+          "client_types": [
+            "Government Departments",
+            "Municipal Corporations",
+            "PSUs",
+            "NGOs"
+          ]
+        }
+      },
+      {
+        "id": "gov_solutions",
+        "type": "solutions",
+        "heading": "Governance Solutions",
+        "content": "We build citizen portals, document management systems, workflow automation tools, complaint systems, and analytics dashboards.",
+        "facts": {
+          "solutions": [
+            "Citizen Portals",
+            "Document Management",
+            "Workflow Automation",
+            "Complaint Management",
+            "Analytics Dashboards"
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "slug": "who-we-help-ecommerce",
+    "title": "E-commerce Solutions",
+    "url": "https://www.wowinfotech.com/e-commerce",
+    "chunks": [
+      {
+        "id": "ecom_overview",
+        "type": "industry_definition",
+        "heading": "E-commerce Solutions",
+        "content": "WOWinfotech builds AI-powered e-commerce platforms, online stores, and digital retail solutions.",
+        "facts": {
+          "industry": "ecommerce"
+        }
+      },
+      {
+        "id": "ecom_clients",
+        "type": "clients",
+        "heading": "Who We Help in E-commerce",
+        "content": "We work with online retailers, D2C brands, marketplace sellers, wholesalers, and businesses selling online.",
+        "facts": {
+          "client_types": [
+            "Online Retailers",
+            "D2C Brands",
+            "Marketplace Sellers",
+            "Wholesalers"
+          ]
+        }
+      },
+      {
+        "id": "ecom_solutions",
+        "type": "solutions",
+        "heading": "E-commerce Solutions",
+        "content": "We build e-commerce websites, shopping apps, payment gateways, inventory systems, order tracking, POS systems, and digital marketing.",
+        "facts": {
+          "solutions": [
+            "E-commerce Websites",
+            "Shopping Apps",
+            "Payment Gateway Integration",
+            "Inventory Management",
+            "Order Tracking",
+            "POS Systems"
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "slug": "who-we-help-fintech",
+    "title": "Fintech Solutions",
+    "url": "https://www.wowinfotech.com/fintech",
+    "chunks": [
+      {
+        "id": "fintech_overview",
+        "type": "industry_definition",
+        "heading": "Fintech Solutions",
+        "content": "WOWinfotech develops financial technology solutions including banking software, payment systems, and financial analytics platforms.",
+        "facts": {
+          "industry": "fintech"
+        }
+      },
+      {
+        "id": "fintech_clients",
+        "type": "clients",
+        "heading": "Who We Help in Fintech",
+        "content": "We work with banks, NBFCs, insurance companies, payment startups, accounting firms, and investment platforms.",
+        "facts": {
+          "client_types": [
+            "Banks",
+            "NBFCs",
+            "Insurance Companies",
+            "Payment Startups",
+            "Accounting Firms",
+            "Investment Platforms"
+          ]
+        }
+      },
+      {
+        "id": "fintech_solutions",
+        "type": "solutions",
+        "heading": "Fintech Solutions",
+        "content": "We build payment gateways, loan management systems, accounting software, FinEye analytics, payroll systems, and CRM tools.",
+        "facts": {
+          "solutions": [
+            "Payment Gateway Systems",
+            "Loan Management Software",
+            "Accounting Software",
+            "FinEye Analytics",
+            "Payroll Systems",
+            "CRM Systems"
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "slug": "who-we-help-edtech",
+    "title": "Education Technology Solutions",
+    "url": "https://www.wowinfotech.com/edtech-and-learning",
+    "chunks": [
+      {
+        "id": "edtech_overview",
+        "type": "industry_definition",
+        "heading": "Edtech Solutions",
+        "content": "WOWinfotech builds education technology platforms, LMS systems, and AI-powered learning tools.",
+        "facts": {
+          "industry": "edtech"
+        }
+      },
+      {
+        "id": "edtech_clients",
+        "type": "clients",
+        "heading": "Who We Help in Edtech",
+        "content": "We work with schools, colleges, universities, coaching institutes, and online learning platforms.",
+        "facts": {
+          "clients": [
+            "Schools",
+            "Colleges",
+            "Universities",
+            "Coaching Institutes",
+            "Edtech Platforms"
+          ]
+        }
+      },
+      {
+        "id": "edtech_solutions",
+        "type": "solutions",
+        "heading": "Edtech Solutions",
+        "content": "We build LMS platforms, school management systems, exam systems, student tracking apps, fee systems, and e-learning apps.",
+        "facts": {
+          "solutions": [
+            "Learning Management Systems",
+            "School Management Systems",
+            "Online Exam Systems",
+            "Student Tracking Apps",
+            "Fee Management Systems",
+            "E-learning Apps"
+          ]
+        }
+      }
+    ]
+  },
+
+  {
+    "slug": "who-we-help-enterprise",
+    "title": "Enterprise Solutions",
+    "url": "https://www.wowinfotech.com/enterprise",
+    "chunks": [
+      {
+        "id": "enterprise_overview",
+        "type": "industry_definition",
+        "heading": "Enterprise Solutions",
+        "content": "WOWinfotech provides enterprise-grade software including ERP, CRM, automation, and AI systems.",
+        "facts": {
+          "industry": "enterprise"
+        }
+      },
+      {
+        "id": "enterprise_clients",
+        "type": "clients",
+        "heading": "Who We Help in Enterprise",
+        "content": "We work with large businesses, manufacturing companies, logistics firms, and retail chains.",
+        "facts": {
+          "client_types": [
+            "Large Businesses",
+            "Manufacturing Companies",
+            "Logistics Companies",
+            "Retail Chains"
+          ]
+        }
+      },
+      {
+        "id": "enterprise_solutions",
+        "type": "solutions",
+        "heading": "Enterprise Solutions",
+        "content": "We build ERP systems, CRM platforms, WOW Suite, sales tracking systems, AI agents, and BI dashboards.",
+        "facts": {
+          "solutions": [
+            "ERP Systems",
+            "CRM Platforms",
+            "WOW Suite",
+            "Sales Tracking Systems",
+            "AI Agents",
+            "Business Intelligence Dashboards"
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "slug": "ai-development-services",
+  "page_type": "service",
+  "url": "https://www.wowinfotech.com/ai-development-services",
+  "meta": {
+    "title": "AI Development Company Building Intelligent AI Solutions",
+    "description": "AI solutions that automate processes, boost productivity and improve decision making."
+  },
+  "chunks": [
+    {
+      "id": "ai_overview",
+      "type": "service_overview",
+      "heading": "AI Development Overview",
+      "fact": "We design and implement AI solutions that automate business processes and improve productivity.",
+      "url": "https://www.wowinfotech.com/ai-development-services"
+    },
+    {
+      "id": "why_choose_us",
+      "type": "value_proposition",
+      "heading": "Why Choose Us",
+      "fact": "We build custom AI solutions tailored to business needs with security, scalability, and ethical AI practices.",
+      "url": "https://www.wowinfotech.com/ai-development-services"
+    },
+    {
+      "id": "ai_product_dev",
+      "type": "service",
+      "heading": "AI Product Development",
+      "fact": "We help build AI products from ideation to deployment including MVP, scaling and strategy.",
+      "url": "https://www.wowinfotech.com/ai-development-services"
+    },
+    {
+      "id": "generative_ai",
+      "type": "service",
+      "heading": "Generative AI Development",
+      "fact": "We build systems for content generation, summarization, analysis, and automation using generative AI models.",
+      "url": "https://www.wowinfotech.com/ai-development-services"
+    },
+    {
+      "id": "ai_agents",
+      "type": "service",
+      "heading": "AI Agent and Copilot Development",
+      "fact": "We develop AI copilots that assist teams in sales, support, operations, and decision-making.",
+      "url": "https://www.wowinfotech.com/ai-development-services"
+    },
+    {
+      "id": "chatbots",
+      "type": "service",
+      "heading": "AI Assistants & Chatbots",
+      "fact": "We build intelligent chatbots that provide customer support and user engagement across platforms.",
+      "url": "https://www.wowinfotech.com/ai-development-services"
+    },
+    {
+      "id": "ai_integration",
+      "type": "service",
+      "heading": "AI Integration",
+      "fact": "We integrate AI into existing systems using APIs, SDKs, and cloud infrastructure.",
+      "url": "https://www.wowinfotech.com/ai-development-services"
+    },
+    {
+      "id": "ai_consulting",
+      "type": "service",
+      "heading": "AI Consulting",
+      "fact": "We help businesses identify AI use cases and build a practical AI roadmap.",
+      "url": "https://www.wowinfotech.com/ai-development-services"
+    },
+    {
+      "id": "ai_apps",
+      "type": "service",
+      "heading": "AI App Development",
+      "fact": "We build AI-powered web and mobile applications that are scalable and secure.",
+      "url": "https://www.wowinfotech.com/ai-development-services"
+    },
+    {
+      "id": "ai_training",
+      "type": "service",
+      "heading": "AI Model Training",
+      "fact": "We train and optimize machine learning models for business-specific use cases.",
+      "url": "https://www.wowinfotech.com/ai-development-services"
+    },
+    {
+      "id": "ai_process_flow",
+      "type": "process",
+      "heading": "AI Development Process",
+      "fact": "We follow a structured process: discovery, data strategy, model development, deployment, and monitoring.",
+      "url": "https://www.wowinfotech.com/ai-development-services"
+    }
+  ]
+}

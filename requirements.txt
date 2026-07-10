@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+chromadb
+groq
+requests
+sentence-transformers
+python-dotenv

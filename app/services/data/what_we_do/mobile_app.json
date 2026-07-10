@@ -1,0 +1,119 @@
+{
+  "slug": "mobile-app",
+  "title": "Mobile App Development",
+  "url": "https://www.wowinfotech.com/mobile-app-development",
+  "chunks": [
+    {
+      "id": "app_overview",
+      "type": "service_overview",
+      "heading": "Mobile App Development Overview",
+      "fact": "We build scalable Android, iOS, and cross-platform mobile applications to improve business operations and customer engagement.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "business_value",
+      "type": "business_impact",
+      "heading": "Business Value of Mobile Apps",
+      "fact": "Mobile apps help improve customer engagement, automate processes, increase conversion speed, and enable business accessibility through mobile platforms.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "marketing_growth",
+      "type": "marketing",
+      "heading": "App Growth & Marketing",
+      "fact": "Mobile app marketing includes install campaigns, retargeting, ASO optimization, and engagement through push notifications and analytics.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "technology_stack",
+      "type": "technical",
+      "heading": "Technology Stack",
+      "fact": "We use Flutter, React Native, Swift, Kotlin, Node.js, .NET Core, REST APIs, GraphQL, Firebase, SQL databases, and AI integrations.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "security_architecture",
+      "type": "technical",
+      "heading": "Secure API Architecture",
+      "fact": "We build secure APIs with encrypted communication and enterprise-level authentication systems.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "offline_sync",
+      "type": "technical",
+      "heading": "Offline Data Synchronization",
+      "fact": "We enable offline usage with local storage and automatic data synchronization when internet is restored.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "testing_qa",
+      "type": "process",
+      "heading": "Testing & QA",
+      "fact": "We perform functional, performance, and security testing before every deployment.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "execution_process",
+      "type": "process",
+      "heading": "Development Process",
+      "fact": "We follow a structured process: requirement analysis, gap identification, UI/UX design, development, integration, deployment, and optimization.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "platform_android",
+      "type": "service",
+      "heading": "Android App Development",
+      "fact": "We build scalable and secure Android applications optimized for performance and user engagement.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "platform_ios",
+      "type": "service",
+      "heading": "iOS App Development",
+      "fact": "We develop high-performance iOS applications with strong security and smooth user experience.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "platform_flutter",
+      "type": "service",
+      "heading": "Flutter App Development",
+      "fact": "We build cross-platform apps using Flutter for faster development and consistent UI across devices.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "cross_platform",
+      "type": "service",
+      "heading": "Cross-Platform Development",
+      "fact": "We build apps for Android and iOS using a single codebase to reduce cost and development time.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "ui_ux_design",
+      "type": "design",
+      "heading": "UI/UX Design",
+      "fact": "We design user-friendly mobile interfaces to improve usability, engagement, and retention.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "api_integration",
+      "type": "integration",
+      "heading": "API & System Integration",
+      "fact": "We integrate mobile apps with CRM, ERP, payment gateways, and third-party systems.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "ai_apps",
+      "type": "ai_service",
+      "heading": "AI Integrated Mobile Apps",
+      "fact": "We integrate AI features like chatbots, voice assistants, recommendations, and automation into mobile apps.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    },
+    {
+      "id": "offline_first",
+      "type": "service",
+      "heading": "Offline-First Apps",
+      "fact": "We build apps that work offline and sync data automatically when the internet is available.",
+      "url": "https://www.wowinfotech.com/mobile-app-development"
+    }
+  ]
+}

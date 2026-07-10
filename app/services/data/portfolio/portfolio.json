@@ -1,0 +1,240 @@
+[
+  {
+    "slug": "portfolio",
+    "title": "WOWinfotech Portfolio",
+    "url": "https://www.wowinfotech.com/portfolio",
+    "chunks": [
+      {
+        "id": "portfolio_websites",
+        "type": "service_list",
+        "heading": "Website Projects",
+        "content": "WOWinfotech has built websites for Purnkuti, Orofit, Pure Origin, Property Hub, Herbal Health, BIORON, Ashwamedh, PNP and Associates Pvt Ltd, Vachan, Sharayu Seeds, PHINIX, SV Overseas, DNS Accountants, VIDYANIKETAN GROUP OF SCHOOL, Paryay Tech, College Dakhla, Booster, Gokul, SMIT ORGANIC, AGROLAX.",
+        "facts": {
+          "category": "website_projects",
+          "count_type": "listed_clients"
+        },
+        "url": "https://www.wowinfotech.com/portfolio"
+      },
+      {
+        "id": "portfolio_apps",
+        "type": "service_list",
+        "heading": "Application Projects",
+        "content": "WOWinfotech has built applications for SWAROOP AGRI SCIENCE PRIVATE LIMITED, CRYSTAL, ELLORA, SAINATH KRUSHI GROUP.",
+        "facts": {
+          "category": "app_projects"
+        },
+        "url": "https://www.wowinfotech.com/portfolio"
+      },
+      {
+        "id": "portfolio_software",
+        "type": "service_list",
+        "heading": "Software Projects",
+        "content": "WOWinfotech has built software solutions including REVENUE POS, jobsCruze, Pragati Gruh Udyog, VIRGo WILLS.",
+        "facts": {
+          "category": "software_projects"
+        },
+        "url": "https://www.wowinfotech.com/portfolio"
+      },
+      {
+        "id": "portfolio_marketing",
+        "type": "service_list",
+        "heading": "Digital Marketing and SEO Projects",
+        "content": "WOWinfotech has provided Digital Marketing and SEO services for PHS Accountants, Divine DELICASY, nomi.",
+        "facts": {
+          "category": "marketing_projects"
+        },
+        "url": "https://www.wowinfotech.com/portfolio"
+      },
+      {
+        "id": "portfolio_stats",
+        "type": "metrics",
+        "heading": "Company Experience and Stats",
+        "content": "WOWinfotech has delivered 85+ software projects, 185+ mobile apps, 235+ websites, and 115+ digital marketing projects. The company has received 22+ awards.",
+        "facts": {
+          "software_projects": 85,
+          "mobile_apps": 185,
+          "websites": 235,
+          "marketing_projects": 115,
+          "awards": 22
+        },
+        "url": "https://www.wowinfotech.com/portfolio"
+      },
+      {
+        "id": "portfolio_industries",
+        "type": "knowledge",
+        "heading": "Industries Served",
+        "content": "WOWinfotech has worked with agriculture, education, healthcare, real estate, food and restaurant, finance and accounting, manufacturing, fintech, and retail industries.",
+        "facts": {
+          "industries": [
+            "agriculture",
+            "education",
+            "healthcare",
+            "real estate",
+            "food & restaurant",
+            "finance",
+            "manufacturing",
+            "fintech",
+            "retail"
+          ]
+        },
+        "url": "https://www.wowinfotech.com/portfolio"
+      },
+      {
+        "id": "portfolio_prodplus",
+        "type": "product",
+        "heading": "ProdPlus",
+        "content": "ProdPlus is an on-field employee productivity and task management mobile application developed by WOWinfotech. It helps organizations monitor, manage, and improve the performance of their field staff. Key features include real-time employee activity and location tracking, task assignment and daily work reporting, sales and lead management, performance analytics and reporting, and manager and admin dashboards.",
+        "facts": {
+          "product_name": "ProdPlus",
+          "product_category": "field employee productivity and task management app",
+          "features": [
+            "real-time employee activity and location tracking",
+            "task assignment and daily work reporting",
+            "sales and lead management",
+            "performance analytics and reporting",
+            "manager and admin dashboards"
+          ]
+        },
+        "url": "https://www.wowinfotech.com/prodplus"
+      }
+    ]
+  },
+  {
+    "slug": "about-us",
+    "title": "About WOWinfotech",
+    "url": "https://www.wowinfotech.com/about-us",
+    "chunks": [
+      {
+        "id": "about_company",
+        "type": "definition",
+        "heading": "Company Overview",
+        "content": "WOWinfotech (Way of Worship Infotech Pvt. Ltd.) was founded in 2017 by Mr. Krishna Handge sir, with Mrs. Kanchan Handge mam as co-founder. It is an ISO-certified, technology-driven IT company based in Nashik, Maharashtra, India, focused on delivering innovative, scalable, and business-oriented digital solutions for startups, SMEs, and enterprises.",
+        "facts": {
+          "founded_year": 2017,
+          "founder": "Mr. Krishna Handge sir",
+          "co_founder": "Mrs. Kanchan Handge mam",
+          "company_type": "ISO-certified",
+          "location": "Nashik, Maharashtra, India"
+        },
+        "url": "https://www.wowinfotech.com/about-us"
+      },
+      {
+        "id": "about_leadership",
+        "type": "people",
+        "heading": "Leadership",
+        "content": "Mr. Krishna Handge sir is Co-Founder and CEO of WOWinfotech. Mrs. Kanchan Handge mam is Managing Director and Co-Founder, and joined in 2020, helping with global expansion.",
+        "facts": {
+          "ceo": "Mr. Krishna Handge sir",
+          "managing_director": "Mrs. Kanchan Handge mam"
+        },
+        "url": "https://www.wowinfotech.com/about-us"
+      },
+      {
+        "id": "about_presence",
+        "type": "global",
+        "heading": "Global Presence",
+        "content": "WOWinfotech serves India, UK, USA, Australia, South Africa, and Singapore with headquarters in Nashik and presence in Mumbai, Delhi, Pune, Bangalore, UK, and Dubai.",
+        "facts": {
+          "countries": ["India", "UK", "USA", "Australia", "South Africa", "Singapore"],
+          "cities": ["Nashik", "Mumbai", "Delhi", "Pune", "Bangalore", "Dubai"]
+        },
+        "url": "https://www.wowinfotech.com/about-us"
+      },
+      {
+        "id": "about_vision_mission",
+        "type": "definition",
+        "heading": "Vision and Mission",
+        "content": "Mission: To deliver reliable, innovative, and efficient digital solutions that help businesses grow and transform. Vision: To become a globally trusted technology partner delivering long-term value to clients, and to reach 1 Billion rupees revenue by 2030.",
+        "facts": {
+          "mission": "To deliver reliable, innovative, and efficient digital solutions that help businesses grow and transform",
+          "vision": "To become a globally trusted technology partner delivering long-term value to clients",
+          "mission_target_year": 2030,
+          "mission_goal": "1 Billion rupees revenue"
+        },
+        "url": "https://www.wowinfotech.com/about-us"
+      },
+      {
+        "id": "about_team_strength",
+        "type": "metrics",
+        "heading": "Team Strength",
+        "content": "WOWinfotech has a strong team of 75+ IT graduates and professionals working across software development, AI solutions, web technologies, mobile applications, and digital marketing.",
+        "facts": {
+          "team_size": "75+",
+          "team_description": "IT graduates and professionals across software development, AI solutions, web technologies, mobile applications, and digital marketing"
+        },
+        "url": "https://www.wowinfotech.com/about-us"
+      },
+      {
+        "id": "about_services_offered",
+        "type": "service_list",
+        "heading": "Services Offered",
+        "content": "WOWinfotech offers AI and Custom Software Development, Website Design and Web Development, Mobile Application Development for Android and iOS, SEO and Digital Marketing, and Dedicated Developer and Staff Augmentation.",
+        "facts": {
+          "services": [
+            "AI & Custom Software Development",
+            "Website Design & Web Development",
+            "Mobile Application Development (Android & iOS)",
+            "SEO & Digital Marketing",
+            "Dedicated Developer & Staff Augmentation"
+          ]
+        },
+        "url": "https://www.wowinfotech.com/about-us"
+      },
+      {
+        "id": "about_stats",
+        "type": "metrics",
+        "heading": "Company Achievements",
+        "content": "WOWinfotech has delivered 85+ software projects, 185+ mobile apps, 235+ websites, and 115+ digital marketing projects, and received 22+ awards.",
+        "facts": {
+          "software_projects": 85,
+          "mobile_apps": 185,
+          "websites": 235,
+          "marketing_projects": 115,
+          "awards": 22
+        },
+        "url": "https://www.wowinfotech.com/about-us"
+      },
+      {
+        "id": "about_core_values",
+        "type": "values",
+        "heading": "Core Values",
+        "content": "Support, Team Appreciation, Responsibilities, Trust, Quality, Efficiency.",
+        "facts": {
+          "values": [
+            "Support",
+            "Team Appreciation",
+            "Responsibilities",
+            "Trust",
+            "Quality",
+            "Efficiency"
+          ]
+        },
+        "url": "https://www.wowinfotech.com/about-us"
+      },
+      {
+        "id": "about_registration",
+        "type": "legal",
+        "heading": "Registration Details",
+        "content": "Registered as Way Of Worship Infotech Pvt. Ltd. GST: 27AACCW6235A1ZL. Registration: U72900MH2020PTC338532. Rating 4.8/5.",
+        "facts": {
+          "gst": "27AACCW6235A1ZL",
+          "registration_number": "U72900MH2020PTC338532",
+          "rating": 4.8
+        },
+        "url": "https://www.wowinfotech.com/about-us"
+      },
+      {
+        "id": "about_contact",
+        "type": "contact",
+        "heading": "Contact Information",
+        "content": "Address: Nashik, Maharashtra, India. Phone: +91 9028012728 / +44 7770399178. Email: info@wowinfotech.com.",
+        "facts": {
+          "phone_india": "+91 9028012728",
+          "phone_uk": "+44 7770399178",
+          "email": "info@wowinfotech.com"
+        },
+        "url": "https://www.wowinfotech.com/about-us"
+      }
+    ]
+  }
+]

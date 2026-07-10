@@ -1,0 +1,77 @@
+{
+  "slug": "digital-marketing",
+  "title": "Digital Marketing Services",
+  "url": "https://www.wowinfotech.com/digital-marketing-services",
+  "chunks": [
+    {
+      "id": "marketing_overview",
+      "type": "service_overview",
+      "heading": "Grow Your Business Smarter & Faster",
+      "fact": "WOWinfotech provides data-driven SEO, PPC, social media, and content marketing services to improve online visibility and performance.",
+      "url": "https://www.wowinfotech.com/digital-marketing-services"
+    },
+    {
+      "id": "discovery_audit",
+      "type": "process",
+      "heading": "Discovery & Audit",
+      "fact": "We analyze business goals, target audience, competitors, and existing digital presence.",
+      "url": "https://www.wowinfotech.com/digital-marketing-services"
+    },
+    {
+      "id": "strategy_planning",
+      "type": "process",
+      "heading": "Strategy & Planning",
+      "fact": "We define channel mix, campaign objectives, content roadmap, and budget planning aligned to business goals.",
+      "url": "https://www.wowinfotech.com/digital-marketing-services"
+    },
+    {
+      "id": "production",
+      "type": "process",
+      "heading": "Production",
+      "fact": "We create ad creatives, landing pages, content assets, and campaign messaging.",
+      "url": "https://www.wowinfotech.com/digital-marketing-services"
+    },
+    {
+      "id": "launch_management",
+      "type": "process",
+      "heading": "Launch & Manage",
+      "fact": "We run campaigns across digital platforms and monitor performance in real time.",
+      "url": "https://www.wowinfotech.com/digital-marketing-services"
+    },
+    {
+      "id": "optimization",
+      "type": "process",
+      "heading": "Optimize & Scale",
+      "fact": "We improve campaigns using A/B testing, bid optimization, and continuous performance analysis.",
+      "url": "https://www.wowinfotech.com/digital-marketing-services"
+    },
+    {
+      "id": "brand_awareness",
+      "type": "service_value",
+      "heading": "Brand Awareness",
+      "fact": "We help increase brand visibility across search engines, social media, and digital platforms.",
+      "url": "https://www.wowinfotech.com/digital-marketing-services"
+    },
+    {
+      "id": "goal_first_marketing",
+      "type": "strategy",
+      "heading": "Goal-First Marketing Strategy",
+      "fact": "Marketing strategies are aligned with business goals such as leads, traffic, engagement, and sales.",
+      "url": "https://www.wowinfotech.com/digital-marketing-services"
+    },
+    {
+      "id": "multi_platform",
+      "type": "service_scope",
+      "heading": "Multi-Platform Expertise",
+      "fact": "We run campaigns across SEO, Google Ads, social media, and email marketing.",
+      "url": "https://www.wowinfotech.com/digital-marketing-services"
+    },
+    {
+      "id": "reporting",
+      "type": "analytics",
+      "heading": "Reporting & Insights",
+      "fact": "We provide transparent performance reports and measurable campaign analytics.",
+      "url": "https://www.wowinfotech.com/digital-marketing-services"
+    }
+  ]
+}

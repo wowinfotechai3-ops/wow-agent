@@ -1,0 +1,20 @@
+{
+  "id": "text_to_speech",
+  "title": "Text To Speech",
+  "category": "ai_lab",
+  "url": "https://www.wowinfotech.com/text-to-speech",
+  "sections": [
+    {
+      "heading": "Overview",
+      "content": "Text To Speech (TTS) converts written content into natural, human-like speech, making information more accessible and engaging across platforms and devices."
+    },
+    {
+      "heading": "Capabilities",
+      "content": "Supports real-time and batch voice generation, multilingual voices, emotion and tone control, inbound and outbound calling, and consent-based voice cloning."
+    },
+    {
+      "heading": "Use Cases",
+      "content": "Used in call centers, IVR systems, media dubbing, gaming, marketing campaigns, educational platforms, accessibility solutions, and voice assistants."
+    }
+  ]
+}

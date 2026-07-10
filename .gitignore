@@ -1,0 +1,49 @@
+    # ── Secrets ─────────────────────────────────────────────
+# Holds GROQ_API_KEY — must never be committed.
+.env
+.env.*
+!.env.example
+
+# ── Virtual environment ─────────────────────────────────
+# The bundled venv is huge (~44k files); recreate it from requirements.txt.
+agent/
+venv/
+.venv/
+env/
+
+# ── Python bytecode / caches ────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Runtime output / data ───────────────────────────────
+# Captured consultation leads (contains user PII, generated at runtime).
+data/leads.json
+
+# ── ML / vector store caches ────────────────────────────
+.chroma/
+chroma/
+*.sqlite3
+.cache/
+# Downloaded SentenceTransformer / HF model cache
+.hf_cache/
+transformers_cache/
+
+# ── Logs & temp ─────────────────────────────────────────
+*.log
+logs/
+tmp/
+*.tmp
+
+# ── IDE / OS ────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

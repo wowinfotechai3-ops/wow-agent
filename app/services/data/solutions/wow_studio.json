@@ -1,0 +1,35 @@
+{
+  "slug": "wow-studio",
+  "title": "WOW Studio - Design & Experience Lab",
+  "url": "https://www.wowinfotech.com/wow-studio",
+  "chunks": [
+    {
+      "id": "design_research",
+      "type": "research",
+      "name": "Design Research",
+      "fact": "User research and market analysis to understand customer behavior.",
+      "url": "https://www.wowinfotech.com/design-research"
+    },
+    {
+      "id": "ui_ux_design",
+      "type": "design",
+      "name": "UI/UX Design",
+      "fact": "Designs intuitive interfaces and creates high-quality user experiences.",
+      "url": "https://www.wowinfotech.com/ui-ux-design"
+    },
+    {
+      "id": "brand_strategy",
+      "type": "branding",
+      "name": "Brand Strategy",
+      "fact": "Builds strong brand identity, positioning, and visual consistency.",
+      "url": "https://www.wowinfotech.com/brand-strategy"
+    },
+    {
+      "id": "ai_first_design",
+      "type": "ai_design",
+      "name": "AI First Design",
+      "fact": "Designs digital products where AI is a core part of the user experience.",
+      "url": "https://www.wowinfotech.com/ai-first-design"
+    }
+  ]
+}

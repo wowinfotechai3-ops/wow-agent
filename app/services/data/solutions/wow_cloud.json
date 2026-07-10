@@ -1,0 +1,35 @@
+{
+  "slug": "wow-cloud",
+  "title": "WOW Cloud Services",
+  "url": "https://www.wowinfotech.com/wow-cloud",
+  "chunks": [
+    {
+      "id": "cloud_managed_services",
+      "type": "cloud_service",
+      "name": "Cloud Managed Services",
+      "fact": "Includes monitoring, maintenance, security patches, and performance optimization for cloud systems.",
+      "url": "https://www.wowinfotech.com/cloud-manage-services"
+    },
+    {
+      "id": "cloud_migration",
+      "type": "cloud_service",
+      "name": "Cloud Integration & Migration",
+      "fact": "Enables seamless migration of workloads to cloud environments with integration support.",
+      "url": "https://www.wowinfotech.com/cloud-integration-and-migration"
+    },
+    {
+      "id": "cloud_infrastructure",
+      "type": "cloud_service",
+      "name": "Cloud Infrastructure Services",
+      "fact": "Designs and deploys virtual networks, storage systems, and scalable cloud infrastructure.",
+      "url": "https://www.wowinfotech.com/cloud-infrastructure-services"
+    },
+    {
+      "id": "cloud_solutions",
+      "type": "cloud_service",
+      "name": "Cloud Solutions",
+      "fact": "Builds custom cloud-native applications using AWS, Azure, and Google Cloud platforms.",
+      "url": "https://www.wowinfotech.com/cloud-solutions"
+    }
+  ]
+}

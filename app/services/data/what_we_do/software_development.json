@@ -1,0 +1,109 @@
+{
+  "slug": "custom-software-development",
+  "page_type": "service",
+  "url": "https://www.wowinfotech.com/custom-software-development",
+  "meta": {
+    "title": "AI Software Development Company | WOWinfotech",
+    "description": "We build scalable and secure AI-powered software solutions for business growth and operations."
+  },
+  "chunks": [
+    {
+      "id": "software_overview",
+      "type": "service_overview",
+      "heading": "Custom Software Development Overview",
+      "fact": "We design and develop custom software solutions tailored to business requirements with scalable and secure architecture.",
+      "url": "https://www.wowinfotech.com/custom-software-development"
+    },
+    {
+      "id": "discovery_planning",
+      "type": "process",
+      "heading": "Discovery & Planning",
+      "fact": "We analyze business goals, define requirements, and create a structured development roadmap.",
+      "url": "https://www.wowinfotech.com/custom-software-development"
+    },
+    {
+      "id": "ui_ux",
+      "type": "process",
+      "heading": "UI/UX Design",
+      "fact": "We design wireframes and prototypes focused on usability and user experience before development.",
+      "url": "https://www.wowinfotech.com/custom-software-development"
+    },
+    {
+      "id": "development",
+      "type": "process",
+      "heading": "Development",
+      "fact": "We develop software in phases with continuous feedback and progress updates.",
+      "url": "https://www.wowinfotech.com/custom-software-development"
+    },
+    {
+      "id": "testing_qa",
+      "type": "process",
+      "heading": "Testing & QA",
+      "fact": "We perform functional, performance, and security testing before deployment.",
+      "url": "https://www.wowinfotech.com/custom-software-development"
+    },
+    {
+      "id": "deployment_support",
+      "type": "process",
+      "heading": "Deployment & Support",
+      "fact": "We handle deployment, setup, training, and provide post-launch support after release.",
+      "url": "https://www.wowinfotech.com/custom-software-development"
+    },
+    {
+      "id": "ai_software",
+      "type": "service",
+      "heading": "Custom AI Software Development",
+      "fact": "We build scalable and secure AI-powered software solutions tailored to business needs.",
+      "url": "https://www.wowinfotech.com/custom-software-development"
+    },
+    {
+      "id": "chatbots",
+      "type": "ai_service",
+      "heading": "AI Chatbots & Virtual Agents",
+      "fact": "We develop AI chatbots that automate customer interactions and provide 24/7 support.",
+      "url": "https://www.wowinfotech.com/custom-software-development"
+    },
+    {
+      "id": "ai_integration",
+      "type": "integration",
+      "heading": "AI Integration Services",
+      "fact": "We integrate AI systems with existing software and third-party platforms for better efficiency.",
+      "url": "https://www.wowinfotech.com/custom-software-development"
+    },
+    {
+      "id": "crm",
+      "type": "service",
+      "heading": "Custom CRM Development",
+      "fact": "We build CRM systems to manage customer relationships and improve business communication.",
+      "url": "https://www.wowinfotech.com/custom-software-development"
+    },
+    {
+      "id": "erp",
+      "type": "service",
+      "heading": "ERP Customization",
+      "fact": "We develop ERP systems to unify business operations across departments.",
+      "url": "https://www.wowinfotech.com/custom-software-development"
+    },
+    {
+      "id": "saas",
+      "type": "product",
+      "heading": "AI SaaS Product Development",
+      "fact": "We build scalable SaaS platforms designed for subscription-based business models.",
+      "url": "https://www.wowinfotech.com/custom-software-development"
+    },
+    {
+      "id": "hrms",
+      "type": "service",
+      "heading": "Custom HRMS Software",
+      "fact": "We develop HR management systems for employee lifecycle management including payroll and recruitment.",
+      "url": "https://www.wowinfotech.com/custom-software-development"
+    },
+    {
+      "id": "api_integration",
+      "type": "integration",
+      "heading": "API Integration",
+      "fact": "We build APIs to connect software systems with third-party applications and services.",
+      "url": "https://www.wowinfotech.com/custom-software-development"
+    }
+  ]
+}

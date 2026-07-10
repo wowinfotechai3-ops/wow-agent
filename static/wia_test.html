@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WIA — WOW Infotech Voice Assistant</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0b0b0b;
+    --surface: #161616;
+    --border: #2b2b2b;
+    --accent: #ff6a00;
+    --accent-glow: rgba(255,106,0,0.22);
+    --text: #ffffff;
+    --muted: #9a9a9a;
+    --success: #34d399;
+    --error: #f87171;
+    --recording: #ff3d00;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+
+  header h1 span {
+    color: var(--accent);
+  }
+
+  header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 6px;
+  }
+
+  header::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 3px;
+    margin: 14px auto 0;
+    border-radius: 3px;
+    background: var(--accent);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    width: 100%;
+    max-width: 620px;
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* Session Input */
+  .input-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  input[type="text"] {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input[type="text"]:focus {
+    border-color: var(--accent);
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover { opacity: 0.88; }
+
+  .btn-danger {
+    background: var(--recording);
+    color: #fff;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Mic Section */
+  .mic-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+  }
+
+  /* Voice waveform — bars move with the user's voice */
+  .wave {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 64px;
+  }
+
+  .wave span {
+    width: 6px;
+    height: 8px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #ff7a1a, #e55600);
+    box-shadow: 0 0 8px var(--accent-glow);
+    transition: height 0.08s ease;
+  }
+
+  .wave.off span {
+    height: 6px;
+    opacity: 0.3;
+    animation: none;
+  }
+
+  .wave.idle span {
+    animation: idlewave 1.6s ease-in-out infinite;
+  }
+  .wave.idle span:nth-child(2) { animation-delay: 0.12s; }
+  .wave.idle span:nth-child(3) { animation-delay: 0.24s; }
+  .wave.idle span:nth-child(4) { animation-delay: 0.36s; }
+  .wave.idle span:nth-child(5) { animation-delay: 0.48s; }
+  .wave.idle span:nth-child(6) { animation-delay: 0.6s; }
+  .wave.idle span:nth-child(7) { animation-delay: 0.72s; }
+
+  @keyframes idlewave {
+    0%, 100% { height: 8px; }
+    50% { height: 20px; }
+  }
+
+  .mic-status {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .mic-status.recording { color: var(--recording); font-weight: 500; }
+
+  /* Chat area */
+  .chat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .chat-box::-webkit-scrollbar { width: 4px; }
+  .chat-box::-webkit-scrollbar-track { background: transparent; }
+  .chat-box::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .msg {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 85%;
+  }
+
+  .msg.user { align-self: flex-end; align-items: flex-end; }
+  .msg.wia { align-self: flex-start; align-items: flex-start; }
+
+  .msg-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .msg-bubble {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+
+  .msg.user .msg-bubble {
+    background: linear-gradient(135deg, #ff7a1a, #e55600);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .msg.wia .msg-bubble {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-bottom-left-radius: 4px;
+  }
+
+  .msg-audio {
+    margin-top: 6px;
+  }
+
+  .msg-link {
+    margin-top: 6px;
+    padding: 8px 12px;
+    background: rgba(255,106,0,0.08);
+    border: 1px solid rgba(255,106,0,0.35);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .msg-link a { text-decoration: none; font-weight: 500; }
+
+  .msg-audio audio {
+    height: 32px;
+    width: 220px;
+  }
+
+  /* Text input fallback */
+  .text-input-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  /* Status bar */
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 8px 0 0;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+  }
+
+  .dot.error { background: var(--error); }
+  .dot.loading { background: var(--accent); animation: blink 1s infinite; }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  a { color: var(--accent); }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
+  }
+
+  .first-msg-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #3d1a00, #2a1200);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    color: var(--accent);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 16px;
+  }
+
+  .first-msg-btn:hover { background: var(--accent-glow); }
+
+  .empty-state {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 30px 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span>WIA</span> · WOW Infotech</h1>
+  <p>Your AI Voice Assistant — ask, explore, and book a consultation</p>
+</header>
+
+<!-- Session Config -->
+<div class="card">
+  <div class="card-title">Session</div>
+  <div class="input-row">
+    <input type="text" id="sessionId" placeholder="Session ID (leave blank to auto-generate)" />
+    <button class="btn btn-outline" onclick="generateSession()">Generate</button>
+  </div>
+</div>
+
+<!-- Voice + Chat -->
+<div class="card">
+  <div class="card-title">Chat</div>
+
+  <button class="first-msg-btn" onclick="sendFirstMessage()">
+    👋 Send First Message (Greeting)
+  </button>
+
+  <!-- Chat Messages -->
+  <div class="chat-box" id="chatBox">
+    <div class="empty-state">No messages yet. Send a greeting or record your voice.</div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- Voice wave (always-on hands-free listening) -->
+  <div class="mic-area">
+    <div class="wave off" id="wave">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="mic-status" id="micStatus">Just speak — WIA is listening</div>
+  </div>
+
+  <!-- Text fallback -->
+  <div class="text-input-row">
+    <input type="text" id="textInput" placeholder="Or type your message..." onkeydown="if(event.key==='Enter') sendText()" />
+    <button class="btn btn-primary" onclick="sendText()">Send</button>
+  </div>
+
+  <!-- Status -->
+  <div class="status-bar">
+    <div class="dot" id="statusDot"></div>
+    <span id="statusText">Ready</span>
+  </div>
+</div>
+
+<script>
+  const API = window.location.origin;
+  let mediaRecorder = null;
+  let audioStream = null;
+  let audioContext = null;
+  let audioSource = null;
+  let audioProcessor = null;
+  let audioSampleRate = 44100;
+  let audioMimeType = "audio/webm";
+  let audioFileName = "audio.webm";
+  let audioChunks = [];
+  let preSpeechChunks = [];
+  let speechDetected = false;
+  let speechStartedAt = 0;
+  let silenceStartedAt = 0;
+  let isStoppingRecording = false;
+  let isStartingRecording = false;
+  let recognition = null;
+  let speechHint = "";
+  let recordingStartedAt = 0;
+  const VAD_THRESHOLD = 0.013;
+  // Fixed level a real user voice near the mic clears, while post-cancellation
+  // echo of WIA's own voice stays below — used only to detect barge-in.
+  const BARGE_IN_THRESHOLD = 0.03;
+  let noiseFloor = 0.006;
+  let voicedRun = 0;
+  let voicedChunks = 0;
+  const PRE_ROLL_MS = 450;
+  const POST_SILENCE_MS = 900;
+  const MIN_SPEECH_MS = 250;
+  const MIN_RECORDING_MS = 1600;
+  const NO_SPEECH_TIMEOUT_MS = 8000;
+  const MAX_RECORDING_MS = 20000;
+  let noSpeechTimer = null;
+  let maxRecordingTimer = null;
+  let isRecording = false;
+  let isPaused = false;
+  let continuousMode = true;
+  let hasWelcomed = false;
+  let isWelcoming = false;
+  let inputMode = "voice_or_text";
+  let sessionId = "";
+  let isRequestInFlight = false;
+  let activeRequestId = 0;
+  let currentAssistantAudio = null;
+
+  // Auto generate session on load
+  generateSession();
+
+  function generateSession() {
+    sessionId = "session-" + Math.random().toString(36).substr(2, 8);
+    document.getElementById("sessionId").value = sessionId;
+  }
+
+  function getSession() {
+    return document.getElementById("sessionId").value || sessionId;
+  }
+
+  function hasChatMessages() {
+    return document.querySelectorAll("#chatBox .msg").length > 0;
+  }
+
+  function setStatus(text, type = "ready") {
+    const dot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    statusText.textContent = text;
+    dot.className = "dot";
+    if (type === "loading") dot.classList.add("loading");
+    if (type === "error") dot.classList.add("error");
+  }
+
+  function setWaveState(state) {
+    const wave = document.getElementById("wave");
+    wave.className = "wave " + state;
+    if (state !== "live") {
+      Array.from(wave.children).forEach(bar => (bar.style.height = ""));
+    }
+  }
+
+  function updateWave(rms) {
+    const wave = document.getElementById("wave");
+    if (!wave.classList.contains("live")) return;
+    // Animate ONLY on real voice — in silence the bars stay flat, so the
+    // user can SEE that WIA is not detecting anything.
+    const isVoice = rms > Math.max(VAD_THRESHOLD * 0.8, noiseFloor * 2.5);
+    Array.from(wave.children).forEach(bar => {
+      if (!isVoice) {
+        bar.style.height = "8px";
+        return;
+      }
+      const jitter = 0.6 + Math.random() * 0.8;
+      const height = 10 + Math.min(46, rms * 700 * jitter);
+      bar.style.height = height + "px";
+    });
+  }
+
+  function setInputMode(mode) {
+    inputMode = mode === "text_only" ? "voice_or_text" : (mode || "voice_or_text");
+    const textInput = document.getElementById("textInput");
+    textInput.placeholder = "Or type your message...";
+  }
+
+  function setBusy(isBusy) {
+    isRequestInFlight = isBusy;
+    document.querySelector(".first-msg-btn").disabled = isBusy;
+    document.querySelector(".text-input-row .btn").disabled = isBusy;
+    document.getElementById("textInput").disabled = isBusy;
+  }
+
+  function maybeResumeListening() {
+    // Note: we intentionally do NOT block on currentAssistantAudio — the mic
+    // stays armed WHILE WIA is speaking so the user can barge in (interrupt).
+    if (continuousMode && !isPaused && !isRecording && !isRequestInFlight) {
+      startRecording();
+    }
+  }
+
+  function togglePause() {
+    const btn = document.getElementById("pauseBtn");
+    if (!isPaused) {
+      // PAUSE: stop listening and stop WIA if it is speaking.
+      isPaused = true;
+      if (isRecording) {
+        isStoppingRecording = true;
+        teardownAudioCapture();
+        isStoppingRecording = false;
+      }
+      stopAssistantAudio();
+      setWaveState("off");
+      btn.textContent = "▶ Resume";
+      document.getElementById("micStatus").textContent =
+        "Paused — click Resume to talk again";
+      setStatus("Paused");
+    } else {
+      // RESUME: start listening again.
+      isPaused = false;
+      btn.textContent = "⏸ Pause";
+      document.getElementById("micStatus").textContent =
+        "Just speak — WIA is listening";
+      setStatus("Ready");
+      maybeResumeListening();
+    }
+  }
+
+  function beginRequest() {
+    if (isRequestInFlight) {
+      setStatus("Please wait for wia to finish replying.", "error");
+      return null;
+    }
+    const requestId = ++activeRequestId;
+    setBusy(true);
+    return requestId;
+  }
+
+  function isStaleRequest(requestId) {
+    return requestId !== activeRequestId;
+  }
+
+  function endRequest(requestId) {
+    if (!isStaleRequest(requestId)) {
+      setBusy(false);
+      setInputMode(inputMode);
+      // If the reply had no audio (or it was blocked), resume listening.
+      setTimeout(maybeResumeListening, 800);
+    }
+  }
+
+  function applyResponseState(data) {
+    if (data && data.input_mode) {
+      setInputMode(data.input_mode);
+    }
+  }
+
+  function stopAssistantAudio() {
+    if (!currentAssistantAudio) return;
+    currentAssistantAudio.pause();
+    currentAssistantAudio.currentTime = 0;
+    currentAssistantAudio = null;
+  }
+
+  function wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  function startSpeechHint() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    speechHint = "";
+
+    if (!SpeechRecognition) {
+      return;
+    }
+
+    try {
+      recognition = new SpeechRecognition();
+      recognition.lang = "en-IN";
+      recognition.interimResults = true;
+      recognition.continuous = true;
+
+      recognition.onresult = event => {
+        let text = "";
+        for (let i = 0; i < event.results.length; i++) {
+          text += event.results[i][0].transcript + " ";
+        }
+        speechHint = text.trim();
+      };
+
+      recognition.onerror = event => {
+        console.log("Speech hint error:", event.error);
+      };
+
+      recognition.start();
+    } catch (e) {
+      console.log("Speech hint unavailable:", e.message);
+      recognition = null;
+    }
+  }
+
+  function stopSpeechHint() {
+    if (!recognition) return;
+    try {
+      recognition.stop();
+    } catch (e) {
+      console.log("Speech hint stop error:", e.message);
+    }
+    recognition = null;
+  }
+
+  async function parseJsonResponse(res) {
+    const raw = await res.text();
+    console.log("STATUS:", res.status);
+    console.log("RAW RESPONSE:", raw);
+
+    if (!raw || raw.trim() === "") {
+      throw new Error("Empty response from server or Dev Tunnel.");
+    }
+
+    try {
+      return JSON.parse(raw);
+    } catch (e) {
+      throw new Error("Non-JSON response: " + raw.slice(0, 120));
+    }
+  }
+
+  function linkifyText(container, text) {
+    container.textContent = "";
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    const value = String(text || "");
+    let lastIndex = 0;
+    let match;
+
+    while ((match = urlRegex.exec(value)) !== null) {
+      if (match.index > lastIndex) {
+        container.appendChild(document.createTextNode(value.slice(lastIndex, match.index)));
+      }
+
+      const rawUrl = match[0].replace(/[.,!?;:)]+$/, "");
+      const trailing = match[0].slice(rawUrl.length);
+      const link = document.createElement("a");
+      link.href = rawUrl;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = rawUrl;
+      container.appendChild(link);
+      if (trailing) {
+        container.appendChild(document.createTextNode(trailing));
+      }
+      lastIndex = match.index + match[0].length;
+    }
+
+    if (lastIndex < value.length) {
+      container.appendChild(document.createTextNode(value.slice(lastIndex)));
+    }
+  }
+
+  function addMessage(role, text, audioBase64 = null, link = null) {
+    const box = document.getElementById("chatBox");
+
+    // Remove empty state
+    const empty = box.querySelector(".empty-state");
+    if (empty) empty.remove();
+
+    const msg = document.createElement("div");
+    msg.className = `msg ${role}`;
+
+    const label = document.createElement("div");
+    label.className = "msg-label";
+    label.textContent = role === "user" ? "You" : "";
+
+    const bubble = document.createElement("div");
+    bubble.className = "msg-bubble";
+    linkifyText(bubble, text);
+
+    msg.appendChild(label);
+    msg.appendChild(bubble);
+
+    // Page link as a separate element below the bubble (not inside the reply)
+    if (link) {
+      const linkRow = document.createElement("div");
+      linkRow.className = "msg-link";
+      const a = document.createElement("a");
+      a.href = link;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "🔗 " + link.replace("https://www.", "");
+      linkRow.appendChild(a);
+      msg.appendChild(linkRow);
+    }
+
+    let assistantAudio = null;
+
+    // Add audio player if available
+    if (audioBase64) {
+      stopAssistantAudio();
+      const audioDiv = document.createElement("div");
+      audioDiv.className = "msg-audio";
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.autoplay = true;
+      audio.src = "data:audio/wav;base64," + audioBase64;
+      audio.onplay = () => {
+        currentAssistantAudio = audio;
+        // Arm the mic WHILE WIA speaks so the user can interrupt (barge-in).
+        setTimeout(maybeResumeListening, 150);
+      };
+      audio.onended = () => {
+        if (currentAssistantAudio === audio) currentAssistantAudio = null;
+        // WIA's voice inflated the mic's noise floor while it played — reset
+        // it so a quiet word spoken right after is measured fairly.
+        noiseFloor = 0.006;
+        // If the mic somehow isn't listening yet, start it now.
+        setTimeout(maybeResumeListening, 200);
+      };
+      audio.onpause = () => {
+        if (currentAssistantAudio === audio && audio.ended) {
+          currentAssistantAudio = null;
+        }
+      };
+      audioDiv.appendChild(audio);
+      msg.appendChild(audioDiv);
+      assistantAudio = audio;
+    }
+
+    box.appendChild(msg);
+    box.scrollTop = box.scrollHeight;
+    return assistantAudio;
+  }
+
+  function showPageLink(url) {
+    if (!url) return;
+    appendPageLink(url);
+  }
+
+  function openPageInNewTab(url) {
+    if (!url) return;
+    // New tab (never the current one) so the WIA chat stays intact.
+    // If the popup blocker stops it, the clickable link is already in chat.
+    const opened = window.open(url, "_blank", "noopener");
+    if (!opened) {
+      setStatus("Popup blocked — click the link in chat to open the page.", "error");
+    }
+  }
+
+  function appendPageLink(url) {
+    if (!url) return;
+    setStatus("Page link is ready. Click the link to open it.");
+
+    const box = document.getElementById("chatBox");
+    const wrap = document.createElement("div");
+    wrap.style.margin = "10px 0";
+    wrap.style.fontSize = "0.85rem";
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = url;
+    wrap.appendChild(link);
+
+    box.appendChild(wrap);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function sendFirstMessage() {
+    if (hasWelcomed || hasChatMessages()) {
+      hasWelcomed = true;
+      setStatus("Greeting already sent.");
+      setInputMode(inputMode);
+      return;
+    }
+
+    const requestId = beginRequest();
+    if (!requestId) return;
+    hasWelcomed = true;
+    // Pause the always-on mic while the greeting request runs.
+    if (isRecording) {
+      isStoppingRecording = true;
+      teardownAudioCapture();
+      isStoppingRecording = false;
+    }
+    setStatus("Sending greeting...", "loading");
+    try {
+      const form = new FormData();
+      form.append("session_id", getSession());
+      form.append("is_first_message", "true");
+
+      const res = await fetch(`${API}/voice/chat`, {
+        method: "POST",
+        body: form
+      });
+
+      const data = await parseJsonResponse(res);
+      if (isStaleRequest(requestId)) return;
+      applyResponseState(data);
+      addMessage("wia", data.reply, data.audio, data.link);
+      setStatus("Ready");
+    } catch (e) {
+      setStatus("Error: " + e.message, "error");
+    } finally {
+      endRequest(requestId);
+    }
+  }
+
+  // Always-on listening: starts on page load, no button needed.
+  async function initAutoListening() {
+    continuousMode = true;
+    try {
+      await startRecording();
+    } catch (e) {
+      // Permission denied or blocked — retry on the user's first click.
+      document.addEventListener(
+        "click",
+        () => {
+          if (continuousMode && !isRecording) startRecording();
+        },
+        { once: true }
+      );
+    }
+  }
+
+  window.addEventListener("load", () => {
+    setTimeout(initAutoListening, 600);
+  });
+
+  async function startRecording() {
+    // Guard against overlapping starts (onplay + endRequest may both fire).
+    if (isRecording || isStartingRecording) return;
+    isStartingRecording = true;
+    try {
+      // Do NOT stop WIA's audio here — barge-in cuts it only when the user
+      // actually starts speaking, so the mic can stay armed during playback.
+      await wait(200);
+
+      audioStream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          // Suppress ambient noise and DISABLE auto-gain: AGC boosts the
+          // noise floor after speech stops, so silence is never detected.
+          noiseSuppression: true,
+          autoGainControl: false
+        }
+      });
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      audioSampleRate = audioContext.sampleRate;
+      audioSource = audioContext.createMediaStreamSource(audioStream);
+      audioProcessor = audioContext.createScriptProcessor(4096, 1, 1);
+      audioChunks = [];
+      preSpeechChunks = [];
+      speechDetected = false;
+      speechStartedAt = 0;
+      silenceStartedAt = 0;
+      isStoppingRecording = false;
+      speechHint = "";
+      noiseFloor = 0.008;
+      voicedRun = 0;
+      voicedChunks = 0;
+
+      audioProcessor.onaudioprocess = event => {
+        if (!isRecording || isStoppingRecording) return;
+
+        const input = event.inputBuffer.getChannelData(0);
+        const chunk = new Float32Array(input);
+        const rms = getRms(chunk);
+        updateWave(rms);
+        const now = Date.now();
+
+        // Adaptive noise floor: learn the room's background level so
+        // constant ambient noise (fan/AC) never counts as speech and
+        // silence after speaking is detected reliably.
+        if (rms < noiseFloor) {
+          noiseFloor = rms;
+        } else {
+          noiseFloor = noiseFloor * 0.995 + rms * 0.005;
+        }
+        // Clamp the floor so residual echo from WIA's own voice can't push
+        // the threshold so high that a quiet single word is missed.
+        if (noiseFloor > 0.02) noiseFloor = 0.02;
+        // Lower absolute floor so a quiet single word ("Komal") is still
+        // caught; the adaptive multiple still rejects steady fan/AC noise.
+        const speechThreshold = Math.max(VAD_THRESHOLD, noiseFloor * 3.0);
+        const silenceThreshold = Math.max(VAD_THRESHOLD * 0.6, noiseFloor * 1.8);
+
+        const preRollLimit = Math.max(
+          1,
+          Math.ceil((PRE_ROLL_MS / 1000) * audioSampleRate / chunk.length)
+        );
+
+        if (!speechDetected) {
+          preSpeechChunks.push(chunk);
+          if (preSpeechChunks.length > preRollLimit) {
+            preSpeechChunks.shift();
+          }
+
+          // Require CONSECUTIVE voiced chunks before waking up — a fan hum
+          // spike never sustains like real speech. While WIA is speaking, its
+          // own voice leaks into the mic and inflates the adaptive floor, so
+          // use a FIXED barge-in threshold (echoCancellation keeps residual
+          // echo below it; a real user voice near the mic crosses it).
+          const wiaSpeaking = !!currentAssistantAudio;
+          const wakeThreshold = wiaSpeaking
+            ? BARGE_IN_THRESHOLD
+            : speechThreshold;
+          const wakeRun = wiaSpeaking ? 3 : 2;
+
+          if (rms >= wakeThreshold) {
+            voicedRun++;
+          } else {
+            voicedRun = 0;
+          }
+          if (voicedRun >= wakeRun) {
+            speechDetected = true;
+            speechStartedAt = now;
+            silenceStartedAt = 0;
+            voicedChunks = voicedRun;
+            audioChunks = [...preSpeechChunks, chunk];
+            // Barge-in: user started talking — cut off WIA's answer so it
+            // stops and listens.
+            if (currentAssistantAudio) {
+              stopAssistantAudio();
+            }
+            setWaveState("live");
+            startSpeechHint();
+            document.getElementById("micStatus").textContent = "Listening...";
+            document.getElementById("micStatus").className =
+              "mic-status recording";
+            setStatus("Listening...", "loading");
+          }
+          return;
+        }
+
+        audioChunks.push(chunk);
+
+        if (rms >= silenceThreshold) {
+          silenceStartedAt = 0;
+          voicedChunks++;
+          return;
+        }
+
+        if (!silenceStartedAt) {
+          silenceStartedAt = now;
+        }
+
+        if (
+          now - silenceStartedAt >= POST_SILENCE_MS &&
+          now - speechStartedAt >= MIN_SPEECH_MS &&
+          now - recordingStartedAt >= MIN_RECORDING_MS
+        ) {
+          stopRecording();
+        }
+      };
+
+      audioSource.connect(audioProcessor);
+      audioProcessor.connect(audioContext.destination);
+      recordingStartedAt = Date.now();
+
+      isRecording = true;
+      isStartingRecording = false;
+
+      // In hands-free mode silence just refreshes the mic; the 30s cap still
+      // force-sends an over-long utterance.
+      noSpeechTimer = setTimeout(() => {
+        if (isRecording && !speechDetected) {
+          if (continuousMode && !isPaused) {
+            isStoppingRecording = true;
+            teardownAudioCapture();
+            isStoppingRecording = false;
+            startRecording();
+          } else if (!continuousMode) {
+            cancelRecording("No voice detected. Please try again.");
+          } else {
+            isStoppingRecording = true;
+            teardownAudioCapture();
+            isStoppingRecording = false;
+          }
+        }
+      }, NO_SPEECH_TIMEOUT_MS);
+      maxRecordingTimer = setTimeout(() => {
+        if (isRecording && speechDetected) stopRecording();
+      }, MAX_RECORDING_MS);
+
+      // Standby (Siri-style): mic is armed but the UI stays quiet — bars
+      // closed, no "listening" indicator until real speech is detected.
+      setWaveState("off");
+      document.getElementById("micStatus").textContent =
+        "Speak anytime — WIA will listen";
+      document.getElementById("micStatus").className = "mic-status";
+      setStatus("Ready");
+    } catch (e) {
+      // Release any partially-acquired mic/stream so the next attempt
+      // doesn't fail with "Could not start audio source".
+      teardownAudioCapture();
+      let msg = e.message;
+      if (e.name === "NotReadableError" || /audio source/i.test(e.message)) {
+        msg = "Microphone is busy or blocked. Close other apps/tabs using the mic (Zoom/Meet/Teams), check Windows mic privacy settings, then try again.";
+      } else if (e.name === "NotAllowedError") {
+        msg = "Microphone permission denied. Click the lock icon in the address bar and allow the microphone.";
+      } else if (e.name === "NotFoundError") {
+        msg = "No microphone found. Connect a mic and try again.";
+      }
+      setStatus("Mic error: " + msg, "error");
+      // Auto mode: retry on the user's first click (permission prompts and
+      // autoplay policies need a gesture in some browsers).
+      if (continuousMode) {
+        document.addEventListener(
+          "click",
+          () => {
+            if (continuousMode && !isRecording && !isRequestInFlight) {
+              startRecording();
+            }
+          },
+          { once: true }
+        );
+      }
+      isStartingRecording = false;
+    }
+  }
+
+  function clearRecordingTimers() {
+    if (noSpeechTimer) {
+      clearTimeout(noSpeechTimer);
+      noSpeechTimer = null;
+    }
+    if (maxRecordingTimer) {
+      clearTimeout(maxRecordingTimer);
+      maxRecordingTimer = null;
+    }
+  }
+
+  function teardownAudioCapture() {
+    isRecording = false;
+    isStartingRecording = false;
+    clearRecordingTimers();
+    stopSpeechHint();
+    if (audioProcessor) {
+      audioProcessor.disconnect();
+      audioProcessor.onaudioprocess = null;
+      audioProcessor = null;
+    }
+    if (audioSource) {
+      audioSource.disconnect();
+      audioSource = null;
+    }
+    if (audioStream) {
+      audioStream.getTracks().forEach(t => t.stop());
+      audioStream = null;
+    }
+    if (audioContext) {
+      audioContext.close();
+      audioContext = null;
+    }
+    setWaveState(continuousMode ? "idle" : "off");
+    document.getElementById("micStatus").className = "mic-status";
+  }
+
+  function cancelRecording(message) {
+    if (isStoppingRecording) return;
+    isStoppingRecording = true;
+    teardownAudioCapture();
+    isStoppingRecording = false;
+    document.getElementById("micStatus").textContent =
+      "Click Start Listening — then just speak";
+    setStatus(message || "Recording cancelled.", "error");
+  }
+
+  function stopRecording() {
+    if (isStoppingRecording) return;
+
+    const elapsed = Date.now() - recordingStartedAt;
+    if (elapsed < MIN_RECORDING_MS) {
+      document.getElementById("micStatus").textContent = "Finishing recording...";
+      setTimeout(stopRecording, MIN_RECORDING_MS - elapsed);
+      return;
+    }
+
+    isStoppingRecording = true;
+    teardownAudioCapture();
+    document.getElementById("micStatus").textContent = "Processing...";
+    setTimeout(sendAudio, 250);
+  }
+
+  function getRms(samples) {
+    let sum = 0;
+    for (let i = 0; i < samples.length; i++) {
+      sum += samples[i] * samples[i];
+    }
+    return Math.sqrt(sum / samples.length);
+  }
+
+  function encodeWav(buffers, sampleRate, targetSampleRate = 16000) {
+    const length = buffers.reduce((total, buffer) => total + buffer.length, 0);
+    const rawSamples = new Float32Array(length);
+    let offset = 0;
+
+    buffers.forEach(buffer => {
+      rawSamples.set(buffer, offset);
+      offset += buffer.length;
+    });
+
+    const samples = normalizeSamples(
+      downsampleBuffer(rawSamples, sampleRate, targetSampleRate)
+    );
+
+    const wavBuffer = new ArrayBuffer(44 + samples.length * 2);
+    const view = new DataView(wavBuffer);
+
+    writeString(view, 0, "RIFF");
+    view.setUint32(4, 36 + samples.length * 2, true);
+    writeString(view, 8, "WAVE");
+    writeString(view, 12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, targetSampleRate, true);
+    view.setUint32(28, targetSampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeString(view, 36, "data");
+    view.setUint32(40, samples.length * 2, true);
+
+    let index = 44;
+    for (let i = 0; i < samples.length; i++) {
+      const sample = Math.max(-1, Math.min(1, samples[i]));
+      view.setInt16(index, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+      index += 2;
+    }
+
+    return new Blob([view], { type: "audio/wav" });
+  }
+
+  function normalizeSamples(samples) {
+    let peak = 0;
+    for (let i = 0; i < samples.length; i++) {
+      peak = Math.max(peak, Math.abs(samples[i]));
+    }
+
+    if (peak <= 0.0001) {
+      return samples;
+    }
+
+    const gain = Math.min(4, 0.9 / peak);
+    const normalized = new Float32Array(samples.length);
+    for (let i = 0; i < samples.length; i++) {
+      normalized[i] = Math.max(-1, Math.min(1, samples[i] * gain));
+    }
+    return normalized;
+  }
+
+  function downsampleBuffer(buffer, sampleRate, targetSampleRate) {
+    if (targetSampleRate === sampleRate) return buffer;
+    if (targetSampleRate > sampleRate) return buffer;
+
+    const ratio = sampleRate / targetSampleRate;
+    const newLength = Math.round(buffer.length / ratio);
+    const result = new Float32Array(newLength);
+    let offsetResult = 0;
+    let offsetBuffer = 0;
+
+    while (offsetResult < result.length) {
+      const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio);
+      let accum = 0;
+      let count = 0;
+
+      for (let i = offsetBuffer; i < nextOffsetBuffer && i < buffer.length; i++) {
+        accum += buffer[i];
+        count++;
+      }
+
+      result[offsetResult] = count ? accum / count : 0;
+      offsetResult++;
+      offsetBuffer = nextOffsetBuffer;
+    }
+
+    return result;
+  }
+
+  function writeString(view, offset, text) {
+    for (let i = 0; i < text.length; i++) {
+      view.setUint8(offset + i, text.charCodeAt(i));
+    }
+  }
+
+  async function sendAudio() {
+    // Discard only if essentially no voice was captured — the wake gate
+    // (consecutive strong chunks vs the adaptive floor) already rejects
+    // fan/noise, so this low floor lets single words like "Komal" through.
+    if (voicedChunks < 2) {
+      voicedChunks = 0;
+      setWaveState("off");
+      document.getElementById("micStatus").textContent =
+        "Speak anytime — WIA will listen";
+      document.getElementById("micStatus").className = "mic-status";
+      setStatus("Ready");
+      if (continuousMode && !isRecording && !isRequestInFlight) {
+        startRecording();
+      }
+      return;
+    }
+
+    const requestId = beginRequest();
+    if (!requestId) return;
+    setStatus("Transcribing...", "loading");
+    try {
+      const chunksToSend = audioChunks.length ? audioChunks : preSpeechChunks;
+      if (!chunksToSend.length) {
+        setStatus("No voice recorded. Please try again.", "error");
+        return;
+      }
+
+      const blob = encodeWav(chunksToSend, audioSampleRate, 16000);
+      const form = new FormData();
+      form.append("audio", blob, "audio.wav");
+      form.append("session_id", getSession());
+      form.append("is_first_message", "false");
+      form.append("speech_hint", speechHint);
+
+      const res = await fetch(`${API}/voice/chat`, {
+        method: "POST",
+        body: form
+      });
+
+      const data = await parseJsonResponse(res);
+      if (isStaleRequest(requestId)) return;
+      applyResponseState(data);
+
+      if (data.error) {
+        setStatus("Error: " + data.error, "error");
+        return;
+      }
+
+      // Show what user said
+      if (data.stt_text) {
+        addMessage("user", data.stt_text);
+      }
+
+      // Handle lead submitted
+      if (data.action && data.action.type === "lead_submitted") {
+        addMessage("wia", data.reply, data.audio, data.link);
+        const box = document.getElementById("chatBox");
+        const successDiv = document.createElement("div");
+        successDiv.style.textAlign = "center";
+        successDiv.style.padding = "12px";
+        successDiv.style.margin = "10px 0";
+        successDiv.style.background = "rgba(52,211,153,0.1)";
+        successDiv.style.border = "1px solid #34d399";
+        successDiv.style.borderRadius = "10px";
+        successDiv.style.color = "#34d399";
+        successDiv.style.fontSize = "0.85rem";
+        successDiv.innerHTML = " Consultation request submitted successfully!";
+        box.appendChild(successDiv);
+        box.scrollTop = box.scrollHeight;
+        setInputMode(data.input_mode);
+        setStatus("Ready");
+        return;
+      }
+
+      // Redirect: open in a NEW tab so the chat stays intact,
+      // and keep a clickable link in chat as fallback.
+      if (data.action && data.action.type === "redirect") {
+        addMessage("wia", data.reply, data.audio, data.link);
+        addFollowUp(data.follow_up);
+        showPageLink(data.action.url);
+        openPageInNewTab(data.action.url);
+        setInputMode(data.input_mode);
+        setStatus("Ready");
+        return;
+      }
+
+      // Show assistant reply + audio
+      addMessage("wia", data.reply, data.audio, data.link);
+
+      // Show follow-up if exists
+      addFollowUp(data.follow_up);
+
+      setInputMode(data.input_mode);
+      setStatus("Ready");
+
+    } catch (e) {
+      setStatus("Error: " + e.message, "error");
+    } finally {
+      endRequest(requestId);
+    }
+  }
+
+  async function sendText() {
+    const requestId = beginRequest();
+    if (!requestId) return;
+    const input = document.getElementById("textInput");
+    const text = input.value.trim();
+    if (!text) {
+      endRequest(requestId);
+      return;
+    }
+
+    hasWelcomed = true;
+    addMessage("user", text);
+    input.value = "";
+    setStatus("Thinking...", "loading");
+
+    try {
+      const form = new FormData();
+      form.append("session_id", getSession());
+      form.append("text_input", text);
+      form.append("is_first_message", "false");
+
+      const res = await fetch(`${API}/voice/chat/text`, {
+        method: "POST",
+        body: form
+      });
+
+      const data = await parseJsonResponse(res);
+      if (isStaleRequest(requestId)) return;
+      applyResponseState(data);
+
+      if (data.error) {
+        setStatus("Error: " + data.error, "error");
+        return;
+      }
+
+      // Handle lead submitted
+      if (data.action && data.action.type === "lead_submitted") {
+        addMessage("wia", data.reply, data.audio, data.link);
+        const box = document.getElementById("chatBox");
+        const successDiv = document.createElement("div");
+        successDiv.style.textAlign = "center";
+        successDiv.style.padding = "12px";
+        successDiv.style.margin = "10px 0";
+        successDiv.style.background = "rgba(52,211,153,0.1)";
+        successDiv.style.border = "1px solid #34d399";
+        successDiv.style.borderRadius = "10px";
+        successDiv.style.color = "#34d399";
+        successDiv.style.fontSize = "0.85rem";
+        successDiv.innerHTML = " Consultation request submitted successfully!";
+        box.appendChild(successDiv);
+        box.scrollTop = box.scrollHeight;
+        setInputMode(data.input_mode);
+        setStatus("Ready");
+        return;
+      }
+
+      // Redirect: open in a NEW tab so the chat stays intact,
+      // and keep a clickable link in chat as fallback.
+      if (data.action && data.action.type === "redirect") {
+        addMessage("wia", data.reply, data.audio, data.link);
+        addFollowUp(data.follow_up);
+        showPageLink(data.action.url);
+        openPageInNewTab(data.action.url);
+        setInputMode(data.input_mode);
+        setStatus("Ready");
+        return;
+      }
+
+      addMessage("wia", data.reply, data.audio, data.link);
+
+      // Show follow-up if exists
+      addFollowUp(data.follow_up);
+
+      setInputMode(data.input_mode);
+      setStatus("Ready");
+
+    } catch (e) {
+      setStatus("Error: " + e.message, "error");
+    } finally {
+      endRequest(requestId);
+    }
+  }
+
+  function addFollowUp(followUpText) {
+    if (!followUpText) return;
+    const box = document.getElementById("chatBox");
+
+    // Append inside last assistant bubble
+    const allMsgs = box.querySelectorAll(".msg.wia");
+    if (allMsgs.length > 0) {
+      const lastMsg = allMsgs[allMsgs.length - 1];
+      const lastBubble = lastMsg.querySelector(".msg-bubble");
+      if (lastBubble) {
+        const followUpSpan = document.createElement("div");
+        followUpSpan.style.marginTop = "8px";
+        followUpSpan.style.color = "#ff6a00";
+        followUpSpan.style.fontSize = "0.85rem";
+        followUpSpan.textContent = "💬 " + followUpText;
+        lastBubble.appendChild(followUpSpan);
+        box.scrollTop = box.scrollHeight;
+        return;
+      }
+    }
+
+    // Fallback separate bubble
+    const msg = document.createElement("div");
+    msg.className = "msg wia";
+    const label = document.createElement("div");
+    label.className = "msg-label";
+    label.textContent = "wia";
+    const bubble = document.createElement("div");
+    bubble.className = "msg-bubble";
+    bubble.style.color = "#ff6a00";
+    bubble.textContent = "💬 " + followUpText;
+    msg.appendChild(label);
+    msg.appendChild(bubble);
+    box.appendChild(msg);
+    box.scrollTop = box.scrollHeight;
+  }
+</script>
+</body>
+</html>

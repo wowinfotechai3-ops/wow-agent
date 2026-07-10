@@ -1,0 +1,35 @@
+{
+  "slug": "best-rated-solutions",
+  "title": "Best Rated Solutions",
+  "url": "https://www.wowinfotech.com/software-solutions",
+  "chunks": [
+    {
+      "id": "pos_system",
+      "type": "product",
+      "name": "POS Software for Retail Business",
+      "fact": "Modern point-of-sale system for retail, restaurants, and hospitality with billing, real-time inventory sync, and sales insights.",
+      "url": "https://www.wowinfotech.com/pos-software-for-retail-business"
+    },
+    {
+      "id": "dms",
+      "type": "product",
+      "name": "Distributor Management System",
+      "fact": "System to manage distributor networks, track inventory flow, automate orders, and optimize supply chain coordination.",
+      "url": "https://www.wowinfotech.com/distributor-management-system"
+    },
+    {
+      "id": "payroll",
+      "type": "product",
+      "name": "Payroll Management System",
+      "fact": "Automates salary processing, tax calculations, compliance tracking, and employee payment history management.",
+      "url": "https://www.wowinfotech.com/payroll-management-system"
+    },
+    {
+      "id": "wowsuite",
+      "type": "product_suite",
+      "name": "WOW Suite",
+      "fact": "Integrated business application suite designed to streamline operations across multiple departments.",
+      "url": "https://www.wowinfotech.com/wowsuite"
+    }
+  ]
+}

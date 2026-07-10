@@ -1,0 +1,56 @@
+{
+  "slug": "seo-services",
+  "title": "SEO Services",
+  "url": "https://www.wowinfotech.com/seo-services",
+  "chunks": [
+    {
+      "id": "seo_overview",
+      "type": "service_overview",
+      "heading": "SEO Company That Drives Growth",
+      "fact": "We provide SEO services to improve rankings, visibility, and generate qualified business enquiries.",
+      "url": "https://www.wowinfotech.com/seo-services"
+    },
+    {
+      "id": "seo_problems",
+      "type": "problem_statements",
+      "heading": "Common SEO Issues",
+      "fact": "Businesses often face low visibility, poor rankings, weak local presence, and dependence on paid ads.",
+      "url": "https://www.wowinfotech.com/seo-services"
+    },
+    {
+      "id": "seo_benefits",
+      "type": "benefits",
+      "heading": "SEO Benefits",
+      "fact": "SEO improves organic traffic, increases qualified leads, reduces cost per acquisition, and improves keyword rankings.",
+      "url": "https://www.wowinfotech.com/seo-services"
+    },
+    {
+      "id": "seo_industries",
+      "type": "industry_use_cases",
+      "heading": "Industries We Serve",
+      "fact": "We provide SEO for real estate, SaaS, education, agriculture, fintech, manufacturing, and B2B businesses.",
+      "url": "https://www.wowinfotech.com/seo-services"
+    },
+    {
+      "id": "seo_strategy",
+      "type": "process",
+      "heading": "SEO Strategy",
+      "fact": "We follow a structured SEO process: business analysis, SEO audit, keyword strategy, optimization, and continuous growth tracking.",
+      "url": "https://www.wowinfotech.com/seo-services"
+    },
+    {
+      "id": "seo_principles",
+      "type": "principles",
+      "heading": "Our SEO Principles",
+      "fact": "We follow lead-focused SEO, market understanding, transparent reporting, and ethical white-hat SEO practices.",
+      "url": "https://www.wowinfotech.com/seo-services"
+    },
+    {
+      "id": "seo_services",
+      "type": "service_list",
+      "heading": "SEO Services Offered",
+      "fact": "We provide Local SEO, International SEO, E-commerce SEO, Technical SEO, Content Strategy, ASO, CRO, and Enterprise SEO.",
+      "url": "https://www.wowinfotech.com/seo-services"
+    }
+  ]
+}
