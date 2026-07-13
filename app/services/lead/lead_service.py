@@ -1,7 +1,12 @@
 import json
 import os
 import re
+import threading
 from datetime import datetime
+
+# One lock guards every write to leads.json, so two consultation forms
+# submitted at the same moment can't overwrite each other (lost lead).
+_LEADS_LOCK = threading.Lock()
 
 
 class LeadService:
@@ -971,18 +976,37 @@ class LeadService:
         )
 
     def save(self, data: dict):
-        try:
-            leads = []
-            if os.path.exists(self.leads_file):
-                with open(self.leads_file, "r", encoding="utf-8") as f:
-                    leads = json.load(f)
-            final_data = dict(data)
-            final_data["submitted_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            leads.append(final_data)
-            with open(self.leads_file, "w", encoding="utf-8") as f:
-                json.dump(leads, f, indent=2, ensure_ascii=False)
-            print(
-                f"LEAD SAVED: {final_data.get('first_name')} {final_data.get('last_name')}"
-            )
-        except Exception as e:
-            print("LEAD SAVE ERROR:", str(e))
+        # Serialize the whole read-modify-write so concurrent submissions
+        # never clobber each other, and write to a temp file first + rename so
+        # a crash mid-write can't corrupt / truncate leads.json.
+        with _LEADS_LOCK:
+            try:
+                leads = []
+                if os.path.exists(self.leads_file):
+                    with open(self.leads_file, "r", encoding="utf-8") as f:
+                        try:
+                            leads = json.load(f)
+                        except json.JSONDecodeError:
+                            leads = []  # don't lose the new lead over a bad file
+                if not isinstance(leads, list):
+                    leads = []
+
+                final_data = dict(data)
+                final_data["submitted_at"] = datetime.now().strftime(
+                    "%Y-%m-%d %H:%M:%S"
+                )
+                leads.append(final_data)
+
+                tmp = self.leads_file + ".tmp"
+                with open(tmp, "w", encoding="utf-8") as f:
+                    json.dump(leads, f, indent=2, ensure_ascii=False)
+                    f.flush()
+                    os.fsync(f.fileno())
+                os.replace(tmp, self.leads_file)  # atomic on the same volume
+
+                print(
+                    f"LEAD SAVED: {final_data.get('first_name')} "
+                    f"{final_data.get('last_name')} (total: {len(leads)})"
+                )
+            except Exception as e:
+                print("LEAD SAVE ERROR:", str(e))

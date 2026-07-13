@@ -8,13 +8,61 @@ load_dotenv()
 
 class GroqService:
     def __init__(self):
-        api_key = os.getenv("GROQ_API_KEY")
+        # Support a primary key plus optional backups. When the active key hits
+        # a rate/token/quota limit, calls automatically fail over to the next
+        # key (GROQ_API_KEY_2, GROQ_API_KEY_3, ...).
+        keys = []
+        for name in ("GROQ_API_KEY", "GROQ_API_KEY_2", "GROQ_API_KEY_3"):
+            value = os.getenv(name)
+            if value and value.strip():
+                keys.append(value.strip())
 
-        if not api_key:
+        if not keys:
             raise ValueError("GROQ_API_KEY not found in environment")
 
-        self.client = Groq(api_key=api_key)
+        self.clients = [Groq(api_key=k) for k in keys]
+        self._active = 0  # index of the key currently in use
         self.model = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
+
+    def _is_quota_error(self, err: Exception) -> bool:
+        text = str(err).lower()
+        status = getattr(err, "status_code", None)
+        return (
+            status in (429, 402)
+            or "rate limit" in text
+            or "rate_limit" in text
+            or "quota" in text
+            or "insufficient" in text
+            or "token" in text and "limit" in text
+            or "429" in text
+        )
+
+    def _complete(self, messages: list, temperature: float) -> str:
+        """
+        Run a chat completion, failing over to the next API key on a
+        rate/token/quota error. The working key becomes the new active one.
+        """
+        last_error = None
+        for offset in range(len(self.clients)):
+            idx = (self._active + offset) % len(self.clients)
+            try:
+                response = self.clients[idx].chat.completions.create(
+                    model=self.model,
+                    messages=messages,
+                    temperature=temperature,
+                )
+                self._active = idx  # stick with the key that just worked
+                return response.choices[0].message.content.strip()
+            except Exception as e:
+                last_error = e
+                if self._is_quota_error(e) and offset < len(self.clients) - 1:
+                    print(
+                        f"GROQ key #{idx + 1} exhausted/limited — "
+                        f"failing over to key #{idx + 2}"
+                    )
+                    continue
+                raise
+        raise last_error
 
     def generate(self, query: str, context: str) -> str:
         try:
@@ -86,8 +134,7 @@ Question:
 Answer in maximum 2 sentences and 30 words:
 """
 
-            response = self.client.chat.completions.create(
-                model=self.model,
+            return self._complete(
                 messages=[
                     {
                         "role": "system",
@@ -100,8 +147,6 @@ Answer in maximum 2 sentences and 30 words:
                 ],
                 temperature=0.3,
             )
-
-            return response.choices[0].message.content.strip()
 
         except Exception as e:
             print("GROQ ERROR:", str(e))
@@ -121,16 +166,13 @@ Answer in maximum 2 sentences and 30 words:
     - Do not invent facts about WOWinfotech beyond what the user prompt's context provides.
     """
 
-            response = self.client.chat.completions.create(
-                model=self.model,
+            return self._complete(
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": prompt},
                 ],
                 temperature=0,
             )
-
-            return response.choices[0].message.content.strip()
 
         except Exception as e:
             print("GROQ ERROR:", str(e))

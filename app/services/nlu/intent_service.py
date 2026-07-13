@@ -69,6 +69,7 @@ class IntentService:
             "consult",
             "faq",
             "out_of_scope",
+            "unclear",
             "general_answer",
         }
 
@@ -233,7 +234,7 @@ Recent conversation:
 
 Return ONLY valid JSON with exactly these fields:
 {{
-  "intent": "greeting | assistant_identity | remember_user_name | user_name_memory | acknowledgement | thanks | polite_conversation | company_info | contact_info | services_overview | service_info | business_query | navigate | consult | faq | out_of_scope | general_answer",
+  "intent": "greeting | assistant_identity | remember_user_name | user_name_memory | acknowledgement | thanks | polite_conversation | company_info | contact_info | services_overview | service_info | business_query | navigate | consult | faq | out_of_scope | unclear | general_answer",
   "chunk_type": "description | features | process | benefits | pricing | timeline | demo | null",
   "entity": {{"name": "matched entity name"}} or null,
   "name": "user name if user introduced their name, otherwise empty",
@@ -373,6 +374,31 @@ out_of_scope.
 
 15. General answer:
 Use general_answer only for harmless friendly messages that do not match other intents.
+
+16. Unclear:
+If the message is gibberish, random characters, made-up words, keyboard mashing,
+or is genuinely incomprehensible with no real meaning, use "unclear".
+- Examples of unclear: "Abad-Tabad-Gudoba", "asdf qwerty zxcv", "xkcd blorp",
+  "aaaa bbbb", random symbol strings.
+- Do NOT use unclear for a real off-topic question (that is out_of_scope) or a
+  real WOWinfotech/business message.
+
+Examples:
+Query: Abad-Tabad-Gudoba
+{{
+  "intent": "unclear",
+  "chunk_type": null,
+  "entity": null,
+  "name": "",
+  "services": [],
+  "needs_rag": false,
+  "needs_business_analyzer": false,
+  "needs_redirect": false,
+  "needs_lead": false,
+  "required_answer_points": [],
+  "confidence": 0.9,
+  "reason": "Gibberish / no real meaning"
+}}
 
 Examples:
 

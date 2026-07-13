@@ -67,9 +67,6 @@ WOW-AGENT/
         │   ├── stt_service.py           Speech → text (external API)
         │   └── tts_service.py           Text → speech (external API) + pronunciation fixes
         │
-        ├── follow_up/
-        │   └── follow_up_service.py     Follow-up message helper
-        │
         ├── utils/
         │   └── time_utils.py            Time-of-day period + greeting correction
         │

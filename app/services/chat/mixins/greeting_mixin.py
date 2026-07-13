@@ -178,6 +178,49 @@ class GreetingMixin:
                 session_id=session_id,
             )
 
+        # The classifier sometimes labels random/gibberish text as "greeting".
+        # Only run the LLM greeting when there is a real greeting signal;
+        # otherwise say we didn't understand instead of a false "Good evening!".
+        greeting_signals = (
+            "hi",
+            "hii",
+            "hello",
+            "helo",
+            "hey",
+            "hai",
+            "hola",
+            "namaste",
+            "yo",
+            "sup",
+            "greetings",
+            "good morning",
+            "good afternoon",
+            "good evening",
+            "good night",
+            "morning",
+            "afternoon",
+            "evening",
+            "how are you",
+            "whats up",
+            "what's up",
+        )
+        greeting_words = set(greeting_clean.split())
+        has_greeting_signal = any(
+            sig in greeting_clean if " " in sig else sig in greeting_words
+            for sig in greeting_signals
+        )
+        if not has_greeting_signal:
+            return self._build_response(
+                text=(
+                    "Sorry, I didn't quite understand that. Could you please "
+                    "rephrase? You can ask about WOWinfotech's services, or tell "
+                    "me what you're looking for."
+                ),
+                intent="conversation",
+                follow_up=sales_follow_up,
+                session_id=session_id,
+            )
+
         has_history = bool(
             memory.get("current_entity")
             or memory.get("last_intent")

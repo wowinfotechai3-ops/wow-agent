@@ -33,6 +33,18 @@ class LlmIntentMixin:
         entity = decision.get("entity") or {}
         entity_name = self._normalize_entity(entity.get("name", "")) if entity else ""
 
+        if intent == "unclear":
+            return self._build_response(
+                text=(
+                    "Sorry, I didn't understand that. Could you please rephrase? "
+                    "You can ask about WOWinfotech's services, or tell me what "
+                    "you're looking for."
+                ),
+                intent="conversation",
+                follow_up=self._greeting_sales_follow_up(memory),
+                session_id=session_id,
+            )
+
         if intent == "greeting":
             return self._smart_greeting_response(
                 query=query, memory=memory, session_id=session_id

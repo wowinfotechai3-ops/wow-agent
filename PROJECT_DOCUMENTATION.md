@@ -97,7 +97,6 @@ intent** → business analyzer → RAG scope probe → fact mode → short follo
 | `services/voice/stt_service.py` | Speech-to-text (external API). |
 | `services/voice/tts_service.py` | Text-to-speech (external API) + pronunciation fixes (WIA, WOW Infotech, names). |
 | `services/utils/time_utils.py` | Time-of-day period + greeting correction ("good morning" said at night). |
-| `services/follow_up/follow_up_service.py` | Follow-up message helper. |
 | `services/config/chat_config.py` | Central config: `SERVICE_URLS`, `COMPANY_CONTEXT`, `CONTACT_*`, `ENTITY_ALIASES`, confirmation word sets, out-of-scope terms. |
 
 ### Data (RAG source content — edit these to change what WIA knows)
