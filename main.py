@@ -5,6 +5,7 @@ from fastapi import Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from contextlib import asynccontextmanager
+from typing import Optional
 import uuid
 
 from app.routes.voice import router as voice_router, set_chat_service
@@ -42,7 +43,7 @@ app.include_router(portfolio_router)
 
 
 class ChatRequest(BaseModel):
-    session_id: str = None
+    session_id: Optional[str] = None
     message: str
 
 
