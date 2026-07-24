@@ -8,6 +8,7 @@ from contextlib import asynccontextmanager
 import uuid
 
 from app.routes.voice import router as voice_router, set_chat_service
+from app.routes.portfolio import router as portfolio_router
 
 
 @asynccontextmanager
@@ -37,6 +38,7 @@ app.add_middleware(
 )
 
 app.include_router(voice_router)
+app.include_router(portfolio_router)
 
 
 class ChatRequest(BaseModel):
