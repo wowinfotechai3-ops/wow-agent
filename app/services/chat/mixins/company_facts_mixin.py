@@ -388,7 +388,17 @@ class CompanyFactsMixin:
 
         if any(
             term in query_lower
-            for term in {"time", "timing", "hours", "working hours", "open"}
+            for term in {
+                "time",
+                "timing",
+                "hours",
+                "working hours",
+                "opening hours",
+                "are you open",
+                "do you open",
+                "when do you open",
+                "what time do you open",
+            }
         ):
             hours = self._company_context_value("Working Hours")
             if hours:

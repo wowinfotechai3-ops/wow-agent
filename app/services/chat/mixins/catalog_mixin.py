@@ -261,6 +261,7 @@ class CatalogMixin:
                 "ecommerce",
                 "e-commerce",
                 "e commerce",
+                "ecom",
                 "online store",
                 "online order",
                 "online selling",

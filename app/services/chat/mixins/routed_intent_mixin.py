@@ -408,6 +408,18 @@ class RoutedIntentMixin:
             return self._fact_mode_response(query=query, session_id=session_id)
 
         if intent == "contact_info":
+            if self._has_navigation_word(query):
+                contact_url = SERVICE_URLS.get("Contact Us")
+                if contact_url:
+                    self._remember_page_link(memory, "Contact Us", contact_url)
+                    return self._build_response(
+                        text="Opening the Contact Us page.",
+                        intent="navigate",
+                        entity={"name": "Contact Us"},
+                        action={"type": "redirect", "url": contact_url},
+                        session_id=session_id,
+                    )
+
             answer = self._direct_company_fact_answer(query) or (
                 f"You can contact WOWinfotech at {CONTACT_LINE}."
             )

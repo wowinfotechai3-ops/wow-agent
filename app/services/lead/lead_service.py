@@ -127,6 +127,7 @@ class LeadService:
             "marketing",
             "ecommerce",
             "e-commerce",
+            "ecom",
             "portal",
             "dashboard",
             "ai",

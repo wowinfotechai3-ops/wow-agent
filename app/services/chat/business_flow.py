@@ -288,7 +288,7 @@ Important service mapping rules:
 - Return services only from the above exact names.
 - Do not invent service names.
 - If user mentions AI chatbot, chatbot, chat bot, website bot, WhatsApp bot, customer support bot, or support automation, use "AI Development".
-- If user mentions online orders, online selling, online store, e-commerce, ecommerce, marketplace, shopping website, product selling online, or order management for online sales, use "E-commerce".
+- If user mentions online orders, online selling, online store, e-commerce, ecommerce, ecom, marketplace, shopping website, product selling online, or order management for online sales, use "E-commerce".
 - If user needs a company website, use "Website Design and Development".
 - If user needs a mobile application, use "Mobile App Development".
 - If user needs custom internal software, CRM, ERP, dashboard, portal, workflow, or automation, use "Software Development".

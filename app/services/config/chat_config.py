@@ -47,6 +47,7 @@ SERVICE_URLS = {
     "Fintech": "https://www.wowinfotech.com/fintech",
     "Edtech and Learning": "https://www.wowinfotech.com/edtech-and-learning",
     "Enterprise": "https://www.wowinfotech.com/enterprise",
+    "Contact Us": "https://www.wowinfotech.com/contact-us",
 }
 
 CONTACT_PHONE = "+91 9028012728"
@@ -191,11 +192,18 @@ ENTITY_ALIASES = {
     "agri tech": "Agri Tech",
     "ecommerce": "E-commerce",
     "e commerce": "E-commerce",
+    "ecom": "E-commerce",
+    "ecom services": "E-commerce",
+    "ecom service": "E-commerce",
     "fintech": "Fintech",
     "edtech": "Edtech and Learning",
     "education tech": "Edtech and Learning",
     "enterprise": "Enterprise",
     "governance": "Governance",
+    "contact us": "Contact Us",
+    "contact us page": "Contact Us",
+    "contact page": "Contact Us",
+    "contact-us": "Contact Us",
 }
 
 UNKNOWN_NAVIGATION_TERMS = {

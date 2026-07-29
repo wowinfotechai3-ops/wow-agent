@@ -50,6 +50,7 @@ class IntentService:
             # Resources
             "Company Profile",
             "Portfolio",
+            "Contact Us",
         ]
 
         self.allowed_intents = {
@@ -302,6 +303,10 @@ even if it does not match the exact example phrasing above.)
 6. Contact:
 - phone, email, address, office, location, contact number, website
 => intent = contact_info
+(This is for a direct question asking FOR the contact details. If the user
+instead uses navigation wording — open/show/redirect/go to/take me to the
+"contact page"/"contact us" — that is intent = navigate with
+entity = {{"name": "Contact Us"}}, not contact_info.)
 
 7. Services overview:
 - what services do you provide
